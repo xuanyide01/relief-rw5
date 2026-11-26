@@ -1,0 +1,5 @@
+6175475d1f0cdb62ee42d583cc817874f0773e63a098dc1dcdf320cc797d384f  relief-rw5-v0.1.0.rpk
+6175475d1f0cdb62ee42d583cc817874f0773e63a098dc1dcdf320cc797d384f  relief-rw5-v0.1.0.bin
+b3025d8d3ed9bb365d8b945296d88337d9e9bf9eb6d8aeba4c8bb06384d434a8  src/manifest.json
+51de6d4fbbb309527dad153bf119fed4aae3a3da04d0e5154630e865777434b7  src/common/relief-text.ttf
+2a3998bfdd7f16ececa70f8627e11c0da2190f40ab1a92efc12397e07ead754f  reports/package-audit.json

@@ -1,0 +1,55 @@
+{
+  "capBytes": 25000000,
+  "capEntries": 4100,
+  "fitsUnder25MB": true,
+  "fitsUnder4100Entries": true,
+  "downgradeNeeded": false,
+  "breakdown": {
+    "baseImagesData": {
+      "files": 413,
+      "bytes": 6006036
+    },
+    "adultImagesPatch": {
+      "files": 376,
+      "bytes": 6251934
+    },
+    "spritesAndFaceAtlases": {
+      "files": 307,
+      "bytes": 4286087,
+      "fgBodies": 192,
+      "faceAtlases": 115
+    },
+    "storyTextAndMetadata": {
+      "files": 180,
+      "bytes": 2932395,
+      "storyChunks": 178
+    },
+    "titleBgm": {
+      "files": 1,
+      "bytes": 997150
+    },
+    "openingVideoAndAudio": {
+      "files": 564,
+      "bytes": 1853917,
+      "opFrames": 563
+    },
+    "subsetFont": {
+      "files": 1,
+      "bytes": 862024
+    },
+    "uiAndIcon": {
+      "files": 11,
+      "bytes": 128135
+    },
+    "codeAndRpkOverheadEstimate": {
+      "files": 25,
+      "bytes": 150000
+    }
+  },
+  "totalAssetFiles": 1853,
+  "totalAssetBytes": 23317678,
+  "estimatedRpkEntries": 1878,
+  "estimatedRpkBytes": 23467678,
+  "headroomBytes": 1532322,
+  "headroomEntries": 2222
+}

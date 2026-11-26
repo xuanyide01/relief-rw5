@@ -1,0 +1,9 @@
+{
+  "nodes": 115,
+  "textRecords": 24879,
+  "chunks": 178,
+  "chunkLimitBytes": 26624,
+  "maximumChunkBytes": 26623,
+  "storyBytes": 2855969,
+  "graphJsBytes": 29096
+}

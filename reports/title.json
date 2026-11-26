@@ -1,0 +1,844 @@
+{
+  "canvas": {
+    "scWidth": 1280,
+    "scHeight": 720,
+    "dialogue_box": {
+      "message0_init": "left=150 top=493 width=980 height=200 marginl=74 margint=53 marginr=60 marginb=45 (layer 98 image left=150 top=493 width=980 height=190 storage=message)",
+      "message0_messagein": "left=150 top=493 width=980 height=190 marginl=100 margint=45 marginr=100 marginb=45 (layer 98 image left=150 top=493 width=860 height=190 storage=message)",
+      "nameplate_layer99": "left=514 top=477 storage=NP/<speaker>",
+      "cinema_mode_message1": "left=210 top=500 width=860 height=190 opacity=0 marginl=60 margint=45 marginr=60 marginb=45"
+    }
+  },
+  "title_bgm": {
+    "macro_call": "@bgm src=\"title_BGM\" time=1000",
+    "source_script": "scenario/title.ks:19",
+    "music_caption": "ThemE of ReLieF",
+    "asset_path": "bgm/title_BGM.ogg",
+    "stop_on_start": "@bgmout at scenario/title.ks:166 before [jump storage=\"script/start.ks\"]",
+    "replay_after_movie": "@bgm src=\"title_BGM\" time=1000 at scenario/movie_play.ks:80"
+  },
+  "title_background": {
+    "dynamic_by_progress": false,
+    "evidence": "title.ks uses fixed background assets: animated intro scrolls start_scroll then crossfades image/title/start_ + frame + image/title/logo (left=30, top=35) + title (left=338, top=216); *menu_skip directly renders image/title/start_01 + frame + image/title/logo + title. No sf.* conditional expression changes the title background in title.ks.",
+    "assets": [
+      "image/title/white.png",
+      "BG/start_scroll (or image/start_scroll)",
+      "image/title/start_.png",
+      "image/title/start_01.png",
+      "image/title/logo.png",
+      "image/title.png",
+      "image/frame.png",
+      "image/title/bt_start.png",
+      "image/title/bt_load.png",
+      "image/title/bt_system.png",
+      "image/title/bt_extra.png",
+      "image/title/bt_exit.png"
+    ]
+  },
+  "title_and_extra_unlock_conditions": {
+    "title_buttons_always_enabled": [
+      "bt_start (*start)",
+      "bt_load (*load)",
+      "bt_system (*system)",
+      "bt_extra (*extra)",
+      "bt_exit (*exit)"
+    ],
+    "memories_unlock_conditions_in_memories_ks": {
+      "ruka": "sf.ruka_memories_flag == 1",
+      "momo": "sf.momo_memories_flag == 1",
+      "ai": "sf.ai_memories_flag == 1",
+      "hinako": "sf.hinako_memories_flag == 1"
+    },
+    "movie_unlock_conditions_in_movie_ks": {
+      "auto_unlock_rules": [
+        "sf.movie_flag=1 cond='sf.ai_memories_flag==1'",
+        "sf.plologe_movie_flag=1, sf.op_movie_flag=1 cond='sf.momo_memories_flag==1 || sf.hinako_memories_flag==1 || sf.ruka_memories_flag==1'"
+      ],
+      "Prologue.wmv": "sf.movie_flag==1 || sf.plologe_movie_flag==1",
+      "ReLief_OP.wmv": "sf.movie_flag==1 || sf.op_movie_flag==1",
+      "ED_hinako.wmv": "sf.movie_flag==1 || sf.hinako_memories_flag==1",
+      "ED_ruka.wmv": "sf.movie_flag==1 || sf.ruka_memories_flag==1",
+      "ED_momo.wmv": "sf.movie_flag==1 || sf.momo_memories_flag==1",
+      "DaisyBell.wmv": "sf.movie_flag==1 || sf.daisybell_movie_flag==1",
+      "ピアノ二重奏.wmv": "sf.movie_flag==1 || sf.piano_movie_flag==1",
+      "GED_voice.wmv": "sf.movie_flag==1 || sf.ai_memories_flag==1"
+    },
+    "sf_flag_setters": {
+      "sf.gallary_init": [
+        {
+          "script": "scenario/allage_cg_mode_init.ks",
+          "line": 236,
+          "expr": "if (sf.gallary_init === void){"
+        },
+        {
+          "script": "scenario/allage_cg_mode_init.ks",
+          "line": 250,
+          "expr": "sf.gallary_init = 1;"
+        },
+        {
+          "script": "scenario/allage_cg_mode_init.ks",
+          "line": 375,
+          "expr": "if (sf.gallary_init === void){"
+        },
+        {
+          "script": "scenario/allage_cg_mode_init.ks",
+          "line": 389,
+          "expr": "sf.gallary_init = 1;"
+        },
+        {
+          "script": "scenario/allage_cg_mode_init.ks",
+          "line": 509,
+          "expr": "if (sf.gallary_init === void){"
+        },
+        {
+          "script": "scenario/allage_cg_mode_init.ks",
+          "line": 523,
+          "expr": "sf.gallary_init = 1;"
+        },
+        {
+          "script": "scenario/allage_cg_mode_init.ks",
+          "line": 650,
+          "expr": "if (sf.gallary_init === void){"
+        },
+        {
+          "script": "scenario/allage_cg_mode_init.ks",
+          "line": 664,
+          "expr": "sf.gallary_init = 1;"
+        },
+        {
+          "script": "scenario/allage_cg_mode_init.ks",
+          "line": 859,
+          "expr": "if (sf.gallary_init === void){"
+        },
+        {
+          "script": "scenario/allage_cg_mode_init.ks",
+          "line": 873,
+          "expr": "sf.gallary_init = 1;"
+        },
+        {
+          "script": "scenario/allage_cg_mode_init.ks",
+          "line": 1067,
+          "expr": "if (sf.gallary_init === void){"
+        },
+        {
+          "script": "scenario/allage_cg_mode_init.ks",
+          "line": 1081,
+          "expr": "sf.gallary_init = 1;"
+        },
+        {
+          "script": "scenario/cg_mode_init.ks",
+          "line": 278,
+          "expr": "if (sf.gallary_init === void){"
+        },
+        {
+          "script": "scenario/cg_mode_init.ks",
+          "line": 292,
+          "expr": "sf.gallary_init = 1;"
+        },
+        {
+          "script": "scenario/cg_mode_init.ks",
+          "line": 427,
+          "expr": "if (sf.gallary_init === void){"
+        },
+        {
+          "script": "scenario/cg_mode_init.ks",
+          "line": 441,
+          "expr": "sf.gallary_init = 1;"
+        },
+        {
+          "script": "scenario/cg_mode_init.ks",
+          "line": 569,
+          "expr": "if (sf.gallary_init === void){"
+        },
+        {
+          "script": "scenario/cg_mode_init.ks",
+          "line": 583,
+          "expr": "sf.gallary_init = 1;"
+        },
+        {
+          "script": "scenario/cg_mode_init.ks",
+          "line": 720,
+          "expr": "if (sf.gallary_init === void){"
+        },
+        {
+          "script": "scenario/cg_mode_init.ks",
+          "line": 734,
+          "expr": "sf.gallary_init = 1;"
+        },
+        {
+          "script": "scenario/cg_mode_init.ks",
+          "line": 943,
+          "expr": "if (sf.gallary_init === void){"
+        },
+        {
+          "script": "scenario/cg_mode_init.ks",
+          "line": 957,
+          "expr": "sf.gallary_init = 1;"
+        },
+        {
+          "script": "scenario/cg_mode_init.ks",
+          "line": 1151,
+          "expr": "if (sf.gallary_init === void){"
+        },
+        {
+          "script": "scenario/cg_mode_init.ks",
+          "line": 1165,
+          "expr": "sf.gallary_init = 1;"
+        }
+      ],
+      "sf.gallary_hinako_init": [
+        {
+          "script": "scenario/allage_cg_mode_init.ks",
+          "line": 432,
+          "expr": "if (sf.gallary_hinako_init === void){"
+        },
+        {
+          "script": "scenario/allage_cg_mode_init.ks",
+          "line": 444,
+          "expr": "sf.gallary_hinako_init = 1;"
+        },
+        {
+          "script": "scenario/cg_mode_init.ks",
+          "line": 484,
+          "expr": "if (sf.gallary_hinako_init === void){"
+        },
+        {
+          "script": "scenario/cg_mode_init.ks",
+          "line": 496,
+          "expr": "sf.gallary_hinako_init = 1;"
+        }
+      ],
+      "sf.gallary_ruka_init": [
+        {
+          "script": "scenario/allage_cg_mode_init.ks",
+          "line": 566,
+          "expr": "if (sf.gallary_ruka_init === void){"
+        },
+        {
+          "script": "scenario/allage_cg_mode_init.ks",
+          "line": 578,
+          "expr": "sf.gallary_ruka_init = 1;"
+        },
+        {
+          "script": "scenario/cg_mode_init.ks",
+          "line": 626,
+          "expr": "if (sf.gallary_ruka_init === void){"
+        },
+        {
+          "script": "scenario/cg_mode_init.ks",
+          "line": 638,
+          "expr": "sf.gallary_ruka_init = 1;"
+        }
+      ],
+      "sf.gallary_momo_init": [
+        {
+          "script": "scenario/allage_cg_mode_init.ks",
+          "line": 707,
+          "expr": "if (sf.gallary_momo_init === void){"
+        },
+        {
+          "script": "scenario/allage_cg_mode_init.ks",
+          "line": 719,
+          "expr": "sf.gallary_momo_init = 1;"
+        },
+        {
+          "script": "scenario/cg_mode_init.ks",
+          "line": 777,
+          "expr": "if (sf.gallary_momo_init === void){"
+        },
+        {
+          "script": "scenario/cg_mode_init.ks",
+          "line": 789,
+          "expr": "sf.gallary_momo_init = 1;"
+        }
+      ],
+      "sf.gallary_ai_init": [
+        {
+          "script": "scenario/allage_cg_mode_init.ks",
+          "line": 916,
+          "expr": "if (sf.gallary_ai_init === void){"
+        },
+        {
+          "script": "scenario/allage_cg_mode_init.ks",
+          "line": 928,
+          "expr": "sf.gallary_ai_init = 1;"
+        },
+        {
+          "script": "scenario/cg_mode_init.ks",
+          "line": 1000,
+          "expr": "if (sf.gallary_ai_init === void){"
+        },
+        {
+          "script": "scenario/cg_mode_init.ks",
+          "line": 1012,
+          "expr": "sf.gallary_ai_init = 1;"
+        }
+      ],
+      "sf.gallary_bg_init": [
+        {
+          "script": "scenario/allage_cg_mode_init.ks",
+          "line": 1124,
+          "expr": "if (sf.gallary_bg_init === void){"
+        },
+        {
+          "script": "scenario/allage_cg_mode_init.ks",
+          "line": 1136,
+          "expr": "sf.gallary_bg_init = 1;"
+        },
+        {
+          "script": "scenario/cg_mode_init.ks",
+          "line": 1208,
+          "expr": "if (sf.gallary_bg_init === void){"
+        },
+        {
+          "script": "scenario/cg_mode_init.ks",
+          "line": 1220,
+          "expr": "sf.gallary_bg_init = 1;"
+        }
+      ],
+      "sf.gallary_allage_to_r18": [
+        {
+          "script": "scenario/cg_mode_init.ks",
+          "line": 1225,
+          "expr": "if (sf.gallary_allage_to_r18 === void) {"
+        },
+        {
+          "script": "scenario/cg_mode_init.ks",
+          "line": 1272,
+          "expr": "sf.gallary_allage_to_r18 = 1;"
+        }
+      ],
+      "sf.extra_flag": [
+        {
+          "script": "scenario/extra_menu.ks",
+          "line": 27,
+          "expr": "[eval exp=\"sf.extra_flag=4\" cond=\"sf.extra_flag === void\"]"
+        },
+        {
+          "script": "scenario/extra_menu.ks",
+          "line": 28,
+          "expr": "[if exp=\"sf.extra_flag==1\"]"
+        },
+        {
+          "script": "scenario/extra_menu.ks",
+          "line": 30,
+          "expr": "[elsif exp=\"sf.extra_flag==2\"]"
+        },
+        {
+          "script": "scenario/extra_menu.ks",
+          "line": 32,
+          "expr": "[elsif exp=\"sf.extra_flag==3\"]"
+        },
+        {
+          "script": "scenario/extra_menu.ks",
+          "line": 34,
+          "expr": "[elsif exp=\"sf.extra_flag==4\"]"
+        },
+        {
+          "script": "scenario/extra_menu.ks",
+          "line": 42,
+          "expr": "[eval exp=\"sf.extra_flag=1\"]"
+        },
+        {
+          "script": "scenario/extra_menu.ks",
+          "line": 48,
+          "expr": "[eval exp=\"sf.extra_flag=2\"]"
+        },
+        {
+          "script": "scenario/extra_menu.ks",
+          "line": 54,
+          "expr": "[eval exp=\"sf.extra_flag=3\"]"
+        },
+        {
+          "script": "scenario/extra_menu.ks",
+          "line": 60,
+          "expr": "[eval exp=\"sf.extra_flag=4\"]"
+        },
+        {
+          "script": "scenario/memories/ai_h.ks",
+          "line": 2080,
+          "expr": "@eval exp=\"sf.extra_flag=2\""
+        },
+        {
+          "script": "scenario/memories/ai_omake.ks",
+          "line": 2093,
+          "expr": "@eval exp=\"sf.extra_flag=2\""
+        },
+        {
+          "script": "scenario/memories/hinako_h.ks",
+          "line": 3511,
+          "expr": "@eval exp=\"sf.extra_flag=2\""
+        },
+        {
+          "script": "scenario/memories/hinako_omake.ks",
+          "line": 2869,
+          "expr": "@eval exp=\"sf.extra_flag=2\""
+        },
+        {
+          "script": "scenario/memories/momo_h.ks",
+          "line": 2485,
+          "expr": "@eval exp=\"sf.extra_flag=2\""
+        },
+        {
+          "script": "scenario/memories/momo_omake.ks",
+          "line": 2689,
+          "expr": "@eval exp=\"sf.extra_flag=2\""
+        },
+        {
+          "script": "scenario/memories/ruka_h.ks",
+          "line": 3599,
+          "expr": "@eval exp=\"sf.extra_flag=2\""
+        },
+        {
+          "script": "scenario/memories/ruka_omake.ks",
+          "line": 2242,
+          "expr": "@eval exp=\"sf.extra_flag=2\""
+        },
+        {
+          "script": "scenario/memories/yuu_h.ks",
+          "line": 1672,
+          "expr": "@eval exp=\"sf.extra_flag=2\""
+        },
+        {
+          "script": "scenario/memories/yuu_omake.ks",
+          "line": 2234,
+          "expr": "@eval exp=\"sf.extra_flag=2\""
+        },
+        {
+          "script": "scenario/movie_play.ks",
+          "line": 80,
+          "expr": "@eval exp=\"sf.extra_flag=4\""
+        }
+      ],
+      "sf.ruka_memories_flag": [
+        {
+          "script": "scenario/memories.ks",
+          "line": 27,
+          "expr": "[button onleave=\"sse_stop()\" onenter=\"sse_play(true)\" graphic= \"ruka\" target=*memories_ruka_h hint=\"流花Hシーン\" cond=\"sf.ruka_memories_flag==1\"]"
+        },
+        {
+          "script": "scenario/movie.ks",
+          "line": 20,
+          "expr": "; sf.ruka_memories_flag=1;"
+        },
+        {
+          "script": "scenario/script/2_6.ks",
+          "line": 1594,
+          "expr": "[if exp=\"sf.ruka_memories_flag==1 && sf.momo_memories_flag==1 && sf.hinako_memories_flag==1\"]"
+        },
+        {
+          "script": "scenario/script/2_6.ks",
+          "line": 1601,
+          "expr": "[if exp=\"sf.ruka_memories_flag==1 && sf.momo_memories_flag==1 && sf.hinako_memories_flag==1\"]"
+        },
+        {
+          "script": "scenario/script/流花/ruka_10.ks",
+          "line": 1133,
+          "expr": "[eval exp=\"sf.ruka_memories_flag=1\"]"
+        }
+      ],
+      "sf.momo_memories_flag": [
+        {
+          "script": "scenario/memories.ks",
+          "line": 30,
+          "expr": "[button onleave=\"sse_stop()\" onenter=\"sse_play(true)\" graphic= \"momo\" target=*memories_momo_h hint=\"ももHシーン\" cond=\"sf.momo_memories_flag==1\"]"
+        },
+        {
+          "script": "scenario/movie.ks",
+          "line": 18,
+          "expr": "; sf.momo_memories_flag=1;"
+        },
+        {
+          "script": "scenario/script/もも/momo_15.ks",
+          "line": 556,
+          "expr": "[eval exp=\"sf.momo_memories_flag=1\"]"
+        }
+      ],
+      "sf.ai_memories_flag": [
+        {
+          "script": "scenario/memories.ks",
+          "line": 35,
+          "expr": "[button onleave=\"sse_stop()\" onenter=\"sse_play(true)\" graphic= \"ai\" target=*memories_ai_h hint=\"アイHシーン\" cond=\"sf.ai_memories_flag==1\"]"
+        },
+        {
+          "script": "scenario/movie.ks",
+          "line": 13,
+          "expr": "; sf.ai_memories_flag=1;"
+        },
+        {
+          "script": "scenario/script/アイ/7_0.ks",
+          "line": 1409,
+          "expr": "[eval exp=\"sf.ai_memories_flag=1\"]"
+        }
+      ],
+      "sf.hinako_memories_flag": [
+        {
+          "script": "scenario/memories.ks",
+          "line": 40,
+          "expr": "[button onleave=\"sse_stop()\" onenter=\"sse_play(true)\" graphic= \"hinako\" target=*memories_hinako_h hint=\"日向子Hシーン\" cond=\"sf.hinako_memories_flag==1\"]"
+        },
+        {
+          "script": "scenario/movie.ks",
+          "line": 19,
+          "expr": "; sf.hinako_memories_flag=1;"
+        },
+        {
+          "script": "scenario/script/日向子/hinako_17.ks",
+          "line": 1160,
+          "expr": "[eval exp=\"sf.hinako_memories_flag=1\"]"
+        }
+      ],
+      "sf.movie_flag": [
+        {
+          "script": "scenario/movie.ks",
+          "line": 12,
+          "expr": "; sf.movie_flag=1;"
+        },
+        {
+          "script": "scenario/movie.ks",
+          "line": 29,
+          "expr": "[eval exp=\"sf.movie_flag=1\" cond=\"sf.ai_memories_flag==1\"]"
+        },
+        {
+          "script": "scenario/movie.ks",
+          "line": 68,
+          "expr": "@if exp=\"sf.movie_flag==1 || sf.plologe_movie_flag==1\""
+        },
+        {
+          "script": "scenario/movie.ks",
+          "line": 74,
+          "expr": "@if exp=\"sf.movie_flag==1 || sf.op_movie_flag==1\""
+        },
+        {
+          "script": "scenario/movie.ks",
+          "line": 80,
+          "expr": "@if exp=\"sf.movie_flag==1 || sf.hinako_memories_flag==1\""
+        },
+        {
+          "script": "scenario/movie.ks",
+          "line": 86,
+          "expr": "@if exp=\"sf.movie_flag==1 || sf.ruka_memories_flag==1\""
+        },
+        {
+          "script": "scenario/movie.ks",
+          "line": 92,
+          "expr": "@if exp=\"sf.movie_flag==1 || sf.momo_memories_flag==1\""
+        },
+        {
+          "script": "scenario/movie.ks",
+          "line": 98,
+          "expr": "@if exp=\"sf.movie_flag==1 || sf.daisybell_movie_flag==1\""
+        },
+        {
+          "script": "scenario/movie.ks",
+          "line": 104,
+          "expr": "@if exp=\"sf.movie_flag==1 || sf.piano_movie_flag==1\""
+        },
+        {
+          "script": "scenario/movie.ks",
+          "line": 110,
+          "expr": "@if exp=\"sf.movie_flag==1 || sf.ai_memories_flag==1\""
+        }
+      ],
+      "sf.plologe_movie_flag": [
+        {
+          "script": "scenario/movie.ks",
+          "line": 14,
+          "expr": "; sf.plologe_movie_flag=1;"
+        },
+        {
+          "script": "scenario/movie.ks",
+          "line": 30,
+          "expr": "[eval exp=\"sf.plologe_movie_flag=1,sf.op_movie_flag=1\" cond=\"sf.momo_memories_flag==1\"]"
+        },
+        {
+          "script": "scenario/movie.ks",
+          "line": 31,
+          "expr": "[eval exp=\"sf.plologe_movie_flag=1,sf.op_movie_flag=1\" cond=\"sf.hinako_memories_flag==1\"]"
+        },
+        {
+          "script": "scenario/movie.ks",
+          "line": 32,
+          "expr": "[eval exp=\"sf.plologe_movie_flag=1,sf.op_movie_flag=1\" cond=\"sf.ruka_memories_flag==1\"]"
+        },
+        {
+          "script": "scenario/script/1_0.ks",
+          "line": 34,
+          "expr": "@eval exp=\"sf.plologe_movie_flag=1\""
+        }
+      ],
+      "sf.op_movie_flag": [
+        {
+          "script": "scenario/movie.ks",
+          "line": 15,
+          "expr": "; sf.op_movie_flag=1;"
+        },
+        {
+          "script": "scenario/script/2_6_選択合流.ks",
+          "line": 1225,
+          "expr": "@eval exp=\"sf.op_movie_flag=1\""
+        }
+      ],
+      "sf.piano_movie_flag": [
+        {
+          "script": "scenario/movie.ks",
+          "line": 16,
+          "expr": "; sf.piano_movie_flag=1;"
+        },
+        {
+          "script": "scenario/script/アイ/6_4.ks",
+          "line": 20,
+          "expr": "@eval exp=\"sf.piano_movie_flag=1\""
+        }
+      ],
+      "sf.daisybell_movie_flag": [
+        {
+          "script": "scenario/movie.ks",
+          "line": 17,
+          "expr": "; sf.daisybell_movie_flag=1;"
+        },
+        {
+          "script": "scenario/script/アイ/6_3.ks",
+          "line": 623,
+          "expr": "@eval exp=\"sf.daisybell_movie_flag=1\""
+        }
+      ],
+      "sf.can_skip_movie": [
+        {
+          "script": "scenario/movie_play.ks",
+          "line": 71,
+          "expr": "[eval exp=\"sf.can_skip_movie=true\"]"
+        },
+        {
+          "script": "scenario/script/1_0.ks",
+          "line": 25,
+          "expr": "[eval exp=\"sf.can_skip_movie=true\"]"
+        },
+        {
+          "script": "scenario/script/2_6_選択合流.ks",
+          "line": 1224,
+          "expr": "[eval exp=\"sf.can_skip_movie=true\"]"
+        },
+        {
+          "script": "scenario/script/もも/momo_15.ks",
+          "line": 547,
+          "expr": "[eval exp=\"sf.can_skip_movie=true\"]"
+        },
+        {
+          "script": "scenario/script/アイ/6_3.ks",
+          "line": 622,
+          "expr": "[eval exp=\"sf.can_skip_movie=true\"]"
+        },
+        {
+          "script": "scenario/script/アイ/6_4.ks",
+          "line": 19,
+          "expr": "[eval exp=\"sf.can_skip_movie=true\"]"
+        },
+        {
+          "script": "scenario/script/アイ/7_0.ks",
+          "line": 1432,
+          "expr": "[eval exp=\"sf.can_skip_movie=true\"]"
+        },
+        {
+          "script": "scenario/script/日向子/hinako_17.ks",
+          "line": 1150,
+          "expr": "[eval exp=\"sf.can_skip_movie=true\"]"
+        },
+        {
+          "script": "scenario/script/流花/ruka_10.ks",
+          "line": 1123,
+          "expr": "[eval exp=\"sf.can_skip_movie=true\"]"
+        },
+        {
+          "script": "scenario/systembutton.ks",
+          "line": 655,
+          "expr": "if(kag.movies[1].lastStatus!=\"play\"||sf.can_skip_movie==false) return;"
+        }
+      ],
+      "sf.movie_v": [
+        {
+          "script": "scenario/resystem.ks",
+          "line": 53,
+          "expr": "sf.movie_v = 50;"
+        },
+        {
+          "script": "scenario/resystem.ks",
+          "line": 113,
+          "expr": "sf.movie_v = 50;"
+        }
+      ],
+      "sf.movie_marker": [
+        {
+          "script": "scenario/resystem.ks",
+          "line": 54,
+          "expr": "sf.movie_marker = sf.movie_v;"
+        },
+        {
+          "script": "scenario/resystem.ks",
+          "line": 114,
+          "expr": "sf.movie_marker = sf.movie_v;"
+        }
+      ]
+    }
+  },
+  "title_ks_snippets": {
+    "bgm_command": [
+      "L19: @bgm src=\"title_BGM\" time=1000",
+      "L28: ;[bgm src=\"N01_Loop\"]",
+      "L166: @bgmout"
+    ],
+    "background_and_layers": [
+      "L48: [image storage=\"image/title/white\" layer=0 page=fore]",
+      "L50: [image storage=\"start_scroll\" layer=0 page=back visible=true left=0 top=-300]",
+      "L56: [image storage=\"image/title/white\" layer=0 page=fore]",
+      "L58: [image storage=\"image/title/start_\" layer=0 page=back visible=true]",
+      "L59: [image layer=100 storage=\"frame\" visible=true page=back]",
+      "L63: [image storage=\"image/title/logo\" layer=1 page=back visible=true left=30 top=35]",
+      "L64: [image storage=\"title\" layer=2 page=back visible=true left=338 top=216]",
+      "L97: [image storage=\"image/title/start_01\" layer=0 page=fore visible=true left=0 top=0]",
+      "L98: [image layer=100 storage=\"frame\" visible=true page=fore]",
+      "L100: [image storage=\"image/title/logo\" layer=1 page=fore visible=true left=30 top=35]",
+      "L101: [image storage=\"title\" layer=2 page=fore visible=true left=338 top=216]"
+    ],
+    "buttons": [
+      "L74: [locate x=325 y=601]",
+      "L75: [button onleave=\"sse_stop()\" onenter=\"sse_play(true)\"  graphic= \"image/title/bt_start.png\" target=*start hint=\"ゲーム開始\"]",
+      "L76: [locate x=460 y=601]",
+      "L77: [button onleave=\"sse_stop()\" onenter=\"sse_play(true)\"  graphic=\"image/title/bt_load.png\" target=*load hint=\"途中から再開\"]",
+      "L78: [locate x=585 y=601]",
+      "L79: [button onleave=\"sse_stop()\" onenter=\"sse_play(true)\"  graphic=\"image/title/bt_system.png\" target=*system hint=\"設定\"]",
+      "L80: [locate x=752 y=601]",
+      "L81: [button onleave=\"sse_stop()\" onenter=\"sse_play(true)\"  graphic=\"image/title/bt_extra.png\" target=*extra hint=\"おまけ\"]",
+      "L82: [locate x=885 y=601]",
+      "L83: [button onleave=\"sse_stop()\" onenter=\"sse_play(true)\"  graphic=\"image/title/bt_exit.png\" target=*exit hint=\"終了\"]",
+      "L103: [locate x=325 y=601]",
+      "L104: [button onleave=\"sse_stop()\" onenter=\"sse_play(true)\"  graphic= \"image/title/bt_start.png\" target=*start hint=\"ゲーム開始\"]",
+      "L105: [locate x=460 y=601]",
+      "L106: [button onleave=\"sse_stop()\" onenter=\"sse_play(true)\"  graphic=\"image/title/bt_load.png\" target=*load hint=\"途中から再開\"]",
+      "L107: [locate x=585 y=601]",
+      "L108: [button onleave=\"sse_stop()\" onenter=\"sse_play(true)\"  graphic=\"image/title/bt_system.png\" target=*system hint=\"設定\"]",
+      "L109: [locate x=752 y=601]",
+      "L110: [button onleave=\"sse_stop()\" onenter=\"sse_play(true)\"  graphic=\"image/title/bt_extra.png\" target=*extra hint=\"おまけ\"]",
+      "L111: [locate x=885 y=601]",
+      "L112: [button onleave=\"sse_stop()\" onenter=\"sse_play(true)\"  graphic=\"image/title/bt_exit.png\" target=*exit hint=\"終了\"]"
+    ],
+    "start_transition": [
+      "L151: ;「ゲーム開始」が選択された；設定を復帰する",
+      "L152: *start",
+      "L153: ",
+      "L154: [snow_stop]",
+      "L155: [freeimage layer=2 page=fore]",
+      "L156: [freeimage layer=100 page=fore]",
+      "L157: [call storage=system_init.ks target=*nomessage]",
+      "L158: [call storage=system_init.ks target=*layer_freeimage]",
+      "L159: [delay speed=user]",
+      "L160: ;タイトルメニュー画面用メッセージレイヤを非表示",
+      "L161: ;栞にはさめるようにする",
+      "L162: [disablestore store=false restore=false]",
+      "L163: [history output=true enabled=true]",
+      "L164: ;右クリックサブルーチンの設定を変更",
+      "L165: ;要検討する必要がある。右クリックの設定",
+      "L166: [rclick enabled=true name=default call=false jump=false]",
+      "L167: @bgmout",
+      "L168: [jump storage=\"script/start.ks\"]"
+    ]
+  },
+  "sprite_macro_chara": [
+    "L79: [macro name=\"chara\"]",
+    "L80: \t[backlay]",
+    "L81: \t[eval exp=\"tf.base='FG/'+mp.base+'/体/'+mp.body+'.png'\"]",
+    "L82: \t;maskの指定がある場合に実行",
+    "L83: \t[eval exp=\"tf.rgamma=1.0,tf.rceil=255,tf.gceil=255,tf.bceil=255\"]",
+    "L84: \t[if exp=\"mp.mask!=void\"]",
+    "L85: \t\t[if exp=\"mp.mask=='よる'\"]",
+    "L86: \t\t\t[eval exp=\"tf.rgamma=1.0,tf.rceil=230,tf.gceil=230,tf.bceil=230\"]",
+    "L87: \t\t[elsif exp=\"mp.mask=='ゆう'\"]",
+    "L88: \t\t\t[eval exp=\"tf.rgamma=1.2,tf.rceil=255,tf.gceil=255,tf.bceil=255\"]",
+    "L89: \t\t[else]",
+    "L90: \t\t\t[eval exp=\"tf.base='FG/'+mp.base+'/体/'+mp.body+'.png'\"]",
+    "L91: \t\t[endif]",
+    "L92: \t[endif]",
+    "L93: \t[if exp=\"'c'==mp.pos\"]",
+    "L94: \t\t[eval exp=\"tf.layer=1, tf.left=62, tf.top=10\"]",
+    "L95: \t\t[eval exp=\"tf.left=mp.left\" cond=\"mp.left\"]",
+    "L96: \t\t[eval exp=\"tf.top=mp.top\" cond=\"mp.top\"]",
+    "L97: \t\t[image storage=&tf.base layer=&tf.layer left=%left|62 top=%top|10 page=back visible=%visible|true fliplr=%fliplr|false rgamma=&tf.rgamma rceil=&tf.rceil gceil=&tf.gceil bceil=&tf.bceil]",
+    "L98: \t\t[freeimage layer=4 visible=false page=back]",
+    "L99: \t\t[freeimage layer=5 visible=false page=back]",
+    "L100: \t[elsif exp=\"'l'==mp.pos\"]",
+    "L101: \t\t[eval exp=\"tf.layer = 2,tf.left=-283,tf.top=10\"]",
+    "L102: \t\t[eval exp=\"tf.left=mp.left\" cond=\"mp.left\"]",
+    "L103: \t\t[eval exp=\"tf.top=mp.top\" cond=\"mp.top\"]",
+    "L104: \t\t[image storage=&tf.base layer=&tf.layer left=%left|-283 top=%top|10 page=back visible=%visible|true fliplr=%fliplr|false rgamma=&tf.rgamma rceil=&tf.rceil gceil=&tf.gceil bceil=&tf.bceil]",
+    "L105: \t\t[freeimage layer=4 visible=false page=back]",
+    "L106: \t\t[freeimage layer=5 visible=false page=back]",
+    "L107: \t[elsif exp=\"'r'==mp.pos\"]",
+    "L108: \t\t[eval exp=\"tf.layer = 3,tf.left=426,tf.top=10\"]",
+    "L109: \t\t[eval exp=\"tf.left=mp.left\" cond=\"mp.left\"]",
+    "L110: \t\t[eval exp=\"tf.top=mp.top\" cond=\"mp.top\"]",
+    "L111: \t\t[image storage=&tf.base layer=&tf.layer left=%left|426 top=%top|10 page=back visible=%visible|true fliplr=%fliplr|false rgamma=&tf.rgamma rceil=&tf.rceil gceil=&tf.gceil bceil=&tf.bceil]",
+    "L112: \t\t[freeimage layer=4 visible=false page=back]",
+    "L113: \t\t[freeimage layer=5 visible=false page=back]",
+    "L114: \t[elsif exp=\"'cl'==mp.pos\"]",
+    "L115: \t\t[eval exp=\"tf.layer = 4,tf.left=-180,tf.top=10\"]",
+    "L116: \t\t[eval exp=\"tf.left=mp.left\" cond=\"mp.left\"]",
+    "L117: \t\t[eval exp=\"tf.top=mp.top\" cond=\"mp.top\"]",
+    "L118: \t\t[image storage=&tf.base layer=&tf.layer left=%left|-180 top=%top|10 page=back visible=%visible|true fliplr=%fliplr|false rgamma=&tf.rgamma rceil=&tf.rceil gceil=&tf.gceil bceil=&tf.bceil]",
+    "L119: \t\t[freeimage layer=1 visible=false page=back]",
+    "L120: \t\t[freeimage layer=2 visible=false page=back]",
+    "L121: \t\t[freeimage layer=3 visible=false page=back]",
+    "L122: \t[elsif exp=\"'cr'==mp.pos\"]",
+    "L123: \t\t[eval exp=\"tf.layer = 5,tf.left=302,tf.top=10\"]",
+    "L124: \t\t[eval exp=\"tf.left=mp.left\" cond=\"mp.left\"]",
+    "L125: \t\t[eval exp=\"tf.top=mp.top\" cond=\"mp.top\"]",
+    "L126: \t\t[image storage=&tf.base layer=&tf.layer left=%left|302 top=%top|10 page=back visible=%visible|true fliplr=%fliplr|false rgamma=&tf.rgamma rceil=&tf.rceil gceil=&tf.gceil bceil=&tf.bceil]",
+    "L127: \t\t[freeimage layer=1 visible=false page=back]",
+    "L128: \t\t[freeimage layer=2 visible=false page=back]",
+    "L129: \t\t[freeimage layer=3 visible=false page=back]",
+    "L130: \t[endif]",
+    "L131: ",
+    "L132: \t[eval exp=\"tf.mayu='FG/'+mp.base+'/眉/'+mp.mayu\"]",
+    "L133: \t[pimage storage=&tf.mayu dx=0 dy=0 layer=&tf.layer page=back]",
+    "L134: \t[if exp=\"mp.noeye===void\"]",
+    "L135: \t\t[eval exp=\"tf.eye='FG/'+mp.base+'/目/'+mp.eye\"]",
+    "L136: \t\t[pimage storage=&tf.eye dx=0 dy=0 layer=&tf.layer page=back]",
+    "L137: \t[else]",
+    "L138: \t\t[eval exp=\"tf.eye='FG/'+mp.base+'/目染めなし/'+mp.noeye\"]",
+    "L139: \t\t[pimage storage=&tf.eye dx=0 dy=0 layer=&tf.layer page=back]",
+    "L140: \t[endif]",
+    "L141: \t[eval exp=\"tf.mouth='FG/'+mp.base+'/口/'+mp.mouth\"]",
+    "L142: \t[pimage storage=&tf.mouth dx=0 dy=0 layer=&tf.layer page=back]",
+    "L143: ;効果がある場合に実行",
+    "L144: \t[if exp=\"mp.effect!=void\"]",
+    "L145: \t\t[eval exp=\"tf.effect='FG/'+mp.base+'/効果/'+mp.effect\"]",
+    "L146: \t\t[pimage storage=&tf.effect dx=0 dy=0 layer=&tf.layer page=back]",
+    "L147: \t[endif]",
+    "L148: \t[trans time=%time|180 method=%method|crossfade]",
+    "L149: \t[wt canskip=%canskip|true]",
+    "L150: ",
+    "L151: \t[if exp=\"mp.move!=void\"]",
+    "L152: \t\t[eval exp=\"tf.opa=255\"]",
+    "L153: \t\t[eval exp=\"tf.top=+&tf.top,&tf.letf=+&tf.left\"]",
+    "L154: \t;//上下動き始まり",
+    "L155: \t\t[move layer=&tf.layer time=300 path = '&@\"(${tf.left},${tf.top},${tf.opa})(${tf.left},${tf.top+18},${tf.opa})\"' accel = -3]",
+    "L156: \t\t[wait time =240]",
+    "L157: \t\t[move layer=&tf.layer time=400 path = '&@\"(${tf.left},${tf.top+18},${tf.opa})(${tf.left},${tf.top},${tf.opa})\"' accel = -3]",
+    "L158: \t\t;//上下動き終わり",
+    "L159: \t[endif]",
+    "L160: [endmacro]"
+  ],
+  "system_ui_references": {
+    "extra_menu_tabs": [
+      "gallary.ks",
+      "memories.ks (if r18version)",
+      "music.ks",
+      "movie.ks"
+    ],
+    "system_menu_tabs": [
+      "window.ks",
+      "text.ks",
+      "sound.ks",
+      "voice.ks"
+    ]
+  }
+}

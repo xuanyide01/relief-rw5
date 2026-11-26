@@ -1,0 +1,51 @@
+{
+  "op_wmv": {
+    "path": "E:\\Antigravity\\relief-rw5\\probe\\extracted\\data\\video\\ReLief_OP.wmv",
+    "bytes": 97384184,
+    "ffmpeg_probe": "[wmv3 @ 000002742b930240] Extra data: 8 bits left, value: 20\n[aist#0:0/wmav2 @ 000002742bbfed40] Guessed Channel Layout: stereo\nInput #0, asf, from 'E:\\Antigravity\\relief-rw5\\probe\\extracted\\data\\video\\ReLief_OP.wmv':\n  Metadata:\n    WMFSDKNeeded    : 0.0.0.0000\n    DeviceConformanceTemplate: MP@HL\n    NumberOfFrames  : 3380\n    WMFSDKVersion   : 12.0.19041.804\n    IsVBR           : 0\n  Duration: 00:01:53.13, start: 0.000000, bitrate: 6886 kb/s\n  Stream #0:0: Audio: wmav2 (a[1][0][0] / 0x0161), 44100 Hz, stereo, fltp, 320 kb/s\n  Stream #0:1: Video: wmv3 (Main) (WMV3 / 0x33564D57), yuv420p, 1280x720, 10000 kb/s, SAR 1:1 DAR 16:9, 30 fps, 30 tbr, 1k tbn\nAt least one output file must be specified\n",
+    "test_frame_path": "E:\\Antigravity\\relief-rw5\\probe\\op_test_frame.png",
+    "test_frame_bytes": 1496600,
+    "test_frame_size": [
+      1280,
+      720
+    ],
+    "test_frame_mode": "RGB"
+  },
+  "title_bgm": {
+    "path": "E:\\Antigravity\\relief-rw5\\probe\\extracted\\data\\bgm\\title_BGM.ogg",
+    "bytes": 5939531,
+    "ffmpeg_probe": "Input #0, ogg, from 'E:\\Antigravity\\relief-rw5\\probe\\extracted\\data\\bgm\\title_BGM.ogg':\n  Duration: 00:02:54.95, start: 0.000000, bitrate: 271 kb/s\n  Stream #0:0: Audio: vorbis, 44100 Hz, stereo, fltp, 320 kb/s\n      Metadata:\n        ENCODING        : OggEnc2\nAt least one output file must be specified\n"
+  },
+  "fonts": {
+    "original_tft_count": 26,
+    "original_tft_names": [
+      "ntlg20.tft",
+      "スーラ.tft",
+      "スーラ20.tft",
+      "ニューシネマ.tft",
+      "ニューシネマ20.tft",
+      "ニューシネマ25.tft",
+      "ロダンntlg.tft",
+      "ロダンntlg10.tft",
+      "ロダンntlg11.tft",
+      "ロダンntlg11b.tft",
+      "ロダンntlg12.tft",
+      "ロダンntlg16.tft",
+      "ロダンカトレア11b.tft",
+      "ロダンカトレア16.tft",
+      "ロダンカトレア16b.tft",
+      "ロダンカトレア18.tft",
+      "ロダンカトレア20.tft",
+      "思源黑体10.tft",
+      "思源黑体11.tft",
+      "思源黑体16.tft",
+      "思源黑体18.tft",
+      "思源黑体20.tft",
+      "思源黑体24.tft",
+      "思源黑体25.tft",
+      "筑紫.tft",
+      "筑紫20.tft"
+    ],
+    "static_subset_candidate": "C:\\Windows\\Fonts\\NotoSansSC-VF.ttf"
+  }
+}

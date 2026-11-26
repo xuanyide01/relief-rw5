@@ -1,0 +1,25 @@
+{
+  "tracks": [
+    {
+      "id": "title-bgm",
+      "title": "ThemE of ReLieF",
+      "archiveSource": "data.xp3: bgm/title_BGM.ogg (title.ks:19)",
+      "path": "/common/title-bgm.opus",
+      "bitrate": "36k",
+      "durationMs": 174960,
+      "sourceBytes": 5939531,
+      "bytes": 997150
+    },
+    {
+      "id": "opening-bgm",
+      "title": "ReLieF OP Audio",
+      "archiveSource": "data.xp3: video/ReLief_OP.wmv",
+      "path": "/common/opening-bgm.opus",
+      "bitrate": "36k",
+      "durationMs": 112760,
+      "sourceBytes": 97384184,
+      "bytes": 504987
+    }
+  ],
+  "totalBytes": 1502137
+}

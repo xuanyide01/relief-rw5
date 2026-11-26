@@ -1,0 +1,13 @@
+{
+  "expressions": 4045,
+  "atlases": 115,
+  "atlasMode": "p256",
+  "paletteColors": 256,
+  "atlasSize": [
+    256,
+    256
+  ],
+  "gutterPx": 2,
+  "beforePatchBytes": 9722722,
+  "afterAtlasBytes": 1819199
+}

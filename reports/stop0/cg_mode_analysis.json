@@ -1,0 +1,395 @@
+{
+  "dual_mode_switch": "first.ks sets r18version = Storages.isExistentStorage(System.exePath + 'patch.xp3'); calls cg_mode_init.ks if true else allage_cg_mode_init.ks",
+  "numbering_rule": "Each gallery tab uses a dedicated 0-based group index array (cg.cg_storage[i], hinako.cg_storage[i], ruka.cg_storage[i], momo.cg_storage[i], ai.cg_storage[i], bg.cg_storage[i]) with nested 0-based variant index [j], recorded in sf.cg_flag / sf.hinako_cg_flag / sf.ruka_cg_flag / sf.momo_cg_flag / sf.ai_cg_flag / sf.bg_cg_flag via flagcg/flaghinako/flagruka/flagmomo/flagai/flagbg macros inside @cg/@bg.",
+  "modes": {
+    "r18": {
+      "script": "scenario/cg_mode_init.ks",
+      "cg_base": "base_cg",
+      "groups": {
+        "cg": {
+          "macro": "flagcg",
+          "flag_var": "sf.cg_flag",
+          "group_count": 101,
+          "variant_count": 662,
+          "resolved_variants": 662,
+          "thumb_missing_count": 1,
+          "sample_first_3": [
+            [
+              "体験版/体験版_電車の行き先_01",
+              "体験版/体験版_電車の行き先_02",
+              "体験版/体験版_電車の行き先_03",
+              "体験版/体験版_電車の行き先_04",
+              "体験版/体験版_電車の行き先_05"
+            ],
+            [
+              "その他/その他_桜散_04",
+              "その他/その他_桜散_03",
+              "その他/その他_桜散_02",
+              "その他/その他_桜散_01"
+            ],
+            [
+              "その他/その他_桜_01",
+              "その他/その他_桜_03"
+            ]
+          ]
+        },
+        "hinako": {
+          "macro": "flaghinako",
+          "flag_var": "sf.hinako_cg_flag",
+          "group_count": 22,
+          "variant_count": 132,
+          "resolved_variants": 132,
+          "thumb_missing_count": 0,
+          "sample_first_3": [
+            [
+              "アイ/アイ_二上司_03"
+            ],
+            [
+              "その他/その他_血の匂いを覚えている_01"
+            ],
+            [
+              "その他/その他_世界は未知で溢れている_01"
+            ]
+          ]
+        },
+        "ruka": {
+          "macro": "flagruka",
+          "flag_var": "sf.ruka_cg_flag",
+          "group_count": 12,
+          "variant_count": 81,
+          "resolved_variants": 81,
+          "thumb_missing_count": 0,
+          "sample_first_3": [
+            [
+              "その他/その他_ピアノ_04",
+              "その他/その他_ピアノ_02"
+            ],
+            [
+              "その他/その他_過去_02",
+              "その他/その他_過去_04"
+            ],
+            [
+              "流花/流花_告白_02",
+              "流花/流花_告白_03",
+              "流花/流花_告白_04",
+              "流花/流花_告白_05",
+              "流花/流花_告白_06",
+              "流花/流花_告白_07",
+              "流花/流花_告白_08",
+              "流花/流花_告白_09",
+              "流花/流花_告白_10",
+              "流花/流花_告白_11",
+              "流花/流花_告白_12",
+              "流花/流花_告白_13"
+            ]
+          ]
+        },
+        "momo": {
+          "macro": "flagmomo",
+          "flag_var": "sf.momo_cg_flag",
+          "group_count": 15,
+          "variant_count": 96,
+          "resolved_variants": 96,
+          "thumb_missing_count": 0,
+          "sample_first_3": [
+            [
+              "その他/その他_血の匂いを覚えている_01"
+            ],
+            [
+              "アイ/アイ_クラクションフラッシュバック_00"
+            ],
+            [
+              "その他/その他_白い髪_02"
+            ]
+          ]
+        },
+        "ai": {
+          "macro": "flagai",
+          "flag_var": "sf.ai_cg_flag",
+          "group_count": 51,
+          "variant_count": 265,
+          "resolved_variants": 265,
+          "thumb_missing_count": 0,
+          "sample_first_3": [
+            [
+              "その他/その他_血の匂いを覚えている_01"
+            ],
+            [
+              "アイ/アイ_二上司_02",
+              "アイ/アイ_二上司_03",
+              "アイ/アイ_二上司_01"
+            ],
+            [
+              "その他/その他_君の名は_03",
+              "その他/その他_君の名は_06"
+            ]
+          ]
+        },
+        "bg": {
+          "macro": "flagbg",
+          "flag_var": "sf.bg_cg_flag",
+          "group_count": 45,
+          "variant_count": 109,
+          "resolved_variants": 109,
+          "thumb_missing_count": 1,
+          "sample_first_3": [
+            [
+              "都心/オフィス_昼",
+              "都心/オフィス_ホワイト",
+              "都心/オフィス_ホワイト02",
+              "都心/オフィス_ブラック02",
+              "都心/オフィス_ブラック",
+              "都心/オフィス_夜"
+            ],
+            [
+              "学園/校門"
+            ],
+            [
+              "学園/寮部屋02_朝鏡",
+              "学園/寮部屋02_朝",
+              "学園/寮部屋02_昼",
+              "学園/寮部屋02_消灯",
+              "学園/寮部屋02_夜",
+              "学園/寮部屋02_夜a",
+              "学園/寮部屋02_朝a",
+              "学園/寮部屋02_消灯a",
+              "学園/寮部屋02_夕",
+              "学園/寮部屋02_昼a",
+              "学園/寮部屋02_夕a"
+            ]
+          ]
+        }
+      },
+      "total_groups": 246,
+      "total_variants": 1345,
+      "missing_cg_assets": [],
+      "patch_resolved_count": 376
+    },
+    "allage": {
+      "script": "scenario/allage_cg_mode_init.ks",
+      "cg_base": "allage_base_cg",
+      "groups": {
+        "cg": {
+          "macro": "flagcg",
+          "flag_var": "sf.cg_flag",
+          "group_count": 81,
+          "variant_count": 267,
+          "resolved_variants": 267,
+          "thumb_missing_count": 1,
+          "sample_first_3": [
+            [
+              "体験版/体験版_電車の行き先_01",
+              "体験版/体験版_電車の行き先_02",
+              "体験版/体験版_電車の行き先_03",
+              "体験版/体験版_電車の行き先_04",
+              "体験版/体験版_電車の行き先_05"
+            ],
+            [
+              "その他/その他_桜散_04",
+              "その他/その他_桜散_03",
+              "その他/その他_桜散_02",
+              "その他/その他_桜散_01"
+            ],
+            [
+              "その他/その他_桜_01",
+              "その他/その他_桜_03"
+            ]
+          ]
+        },
+        "hinako": {
+          "macro": "flaghinako",
+          "flag_var": "sf.hinako_cg_flag",
+          "group_count": 18,
+          "variant_count": 42,
+          "resolved_variants": 42,
+          "thumb_missing_count": 0,
+          "sample_first_3": [
+            [
+              "アイ/アイ_二上司_03"
+            ],
+            [
+              "その他/その他_血の匂いを覚えている_01"
+            ],
+            [
+              "その他/その他_世界は未知で溢れている_01"
+            ]
+          ]
+        },
+        "ruka": {
+          "macro": "flagruka",
+          "flag_var": "sf.ruka_cg_flag",
+          "group_count": 9,
+          "variant_count": 27,
+          "resolved_variants": 27,
+          "thumb_missing_count": 0,
+          "sample_first_3": [
+            [
+              "その他/その他_ピアノ_04",
+              "その他/その他_ピアノ_02"
+            ],
+            [
+              "その他/その他_過去_02",
+              "その他/その他_過去_04"
+            ],
+            [
+              "流花/流花_告白_02",
+              "流花/流花_告白_03",
+              "流花/流花_告白_04",
+              "流花/流花_告白_05",
+              "流花/流花_告白_06",
+              "流花/流花_告白_07",
+              "流花/流花_告白_08",
+              "流花/流花_告白_09",
+              "流花/流花_告白_10",
+              "流花/流花_告白_11",
+              "流花/流花_告白_12",
+              "流花/流花_告白_13"
+            ]
+          ]
+        },
+        "momo": {
+          "macro": "flagmomo",
+          "flag_var": "sf.momo_cg_flag",
+          "group_count": 11,
+          "variant_count": 28,
+          "resolved_variants": 28,
+          "thumb_missing_count": 0,
+          "sample_first_3": [
+            [
+              "その他/その他_血の匂いを覚えている_01"
+            ],
+            [
+              "アイ/アイ_クラクションフラッシュバック_00"
+            ],
+            [
+              "その他/その他_白い髪_02"
+            ]
+          ]
+        },
+        "ai": {
+          "macro": "flagai",
+          "flag_var": "sf.ai_cg_flag",
+          "group_count": 45,
+          "variant_count": 89,
+          "resolved_variants": 89,
+          "thumb_missing_count": 0,
+          "sample_first_3": [
+            [
+              "その他/その他_血の匂いを覚えている_01"
+            ],
+            [
+              "アイ/アイ_二上司_02",
+              "アイ/アイ_二上司_03",
+              "アイ/アイ_二上司_01"
+            ],
+            [
+              "その他/その他_君の名は_03",
+              "その他/その他_君の名は_06"
+            ]
+          ]
+        },
+        "bg": {
+          "macro": "flagbg",
+          "flag_var": "sf.bg_cg_flag",
+          "group_count": 45,
+          "variant_count": 109,
+          "resolved_variants": 109,
+          "thumb_missing_count": 1,
+          "sample_first_3": [
+            [
+              "都心/オフィス_昼",
+              "都心/オフィス_ホワイト",
+              "都心/オフィス_ホワイト02",
+              "都心/オフィス_ブラック02",
+              "都心/オフィス_ブラック",
+              "都心/オフィス_夜"
+            ],
+            [
+              "学園/校門"
+            ],
+            [
+              "学園/寮部屋02_朝鏡",
+              "学園/寮部屋02_朝",
+              "学園/寮部屋02_昼",
+              "学園/寮部屋02_消灯",
+              "学園/寮部屋02_夜",
+              "学園/寮部屋02_夜a",
+              "学園/寮部屋02_朝a",
+              "学園/寮部屋02_消灯a",
+              "学園/寮部屋02_夕",
+              "学園/寮部屋02_昼a",
+              "学園/寮部屋02_夕a"
+            ]
+          ]
+        }
+      },
+      "total_groups": 209,
+      "total_variants": 562,
+      "missing_cg_assets": [],
+      "patch_resolved_count": 0
+    }
+  },
+  "gallary_scripts": {
+    "gallary.ks": {
+      "lines": 224,
+      "uses_r18version": true,
+      "target_objects": [
+        "cg"
+      ],
+      "flag_vars": [
+        "sf.cg_flag"
+      ]
+    },
+    "gallary_hinako.ks": {
+      "lines": 228,
+      "uses_r18version": true,
+      "target_objects": [
+        "hinako"
+      ],
+      "flag_vars": [
+        "sf.hinako_cg_flag"
+      ]
+    },
+    "gallary_ruka.ks": {
+      "lines": 222,
+      "uses_r18version": true,
+      "target_objects": [
+        "ruka"
+      ],
+      "flag_vars": [
+        "sf.ruka_cg_flag"
+      ]
+    },
+    "gallary_momo.ks": {
+      "lines": 226,
+      "uses_r18version": true,
+      "target_objects": [
+        "momo"
+      ],
+      "flag_vars": [
+        "sf.momo_cg_flag"
+      ]
+    },
+    "gallary_ai.ks": {
+      "lines": 226,
+      "uses_r18version": true,
+      "target_objects": [
+        "ai"
+      ],
+      "flag_vars": [
+        "sf.ai_cg_flag"
+      ]
+    },
+    "gallary_bg.ks": {
+      "lines": 219,
+      "uses_r18version": true,
+      "target_objects": [
+        "bg"
+      ],
+      "flag_vars": [
+        "sf.bg_cg_flag",
+        "sf.bg_flag"
+      ]
+    }
+  }
+}

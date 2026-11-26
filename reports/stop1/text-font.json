@@ -1,0 +1,14 @@
+{
+  "font": "ReLieFWatchText",
+  "source": "C:\\Windows\\Fonts\\NotoSansSC-VF.ttf",
+  "instancedAxis": {
+    "wght": 400
+  },
+  "desubroutinize": true,
+  "hinting": false,
+  "codepoints": 3097,
+  "glyphs": 3099,
+  "missingChars": [],
+  "fontBytes": 862024,
+  "path": "/common/relief-text.ttf"
+}

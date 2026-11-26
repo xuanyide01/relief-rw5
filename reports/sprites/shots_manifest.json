@@ -1,0 +1,32 @@
+{
+  "01_enter.png": {
+    "chapter": "序章",
+    "speaker": "人事部长",
+    "spriteCount": 1,
+    "bytes": 145630
+  },
+  "02_dual.png": {
+    "chapter": "初始之日",
+    "speaker": "米莉亚",
+    "spriteCount": 2,
+    "bytes": 137812
+  },
+  "03_exit.png": {
+    "chapter": "序章",
+    "speaker": "",
+    "spriteCount": 0,
+    "bytes": 155165
+  },
+  "04_costume_change.png": {
+    "chapter": "初始之日",
+    "speaker": "",
+    "spriteCount": 1,
+    "bytes": 104455
+  },
+  "05_overlap_dialogue.png": {
+    "chapter": "组成小组",
+    "speaker": "日向子",
+    "spriteCount": 2,
+    "bytes": 175139
+  }
+}

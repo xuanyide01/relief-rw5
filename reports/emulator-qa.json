@@ -1,0 +1,97 @@
+{
+  "result": "PASS",
+  "emulator": "Xiaomi Vela Watch 5 (432x514, 128 MB RAM)",
+  "webUrl": "http://127.0.0.1:43199",
+  "install": "onInstallResult: com.antigravity.relief.rw5(success 0)",
+  "start": "running",
+  "screenshots": {
+    "01-title.png": 188493,
+    "02-config.png": 27111,
+    "03-extra.png": 27431,
+    "04-gallery.png": 106304,
+    "04b-gallery-tab2.png": 102658,
+    "05-cg-viewer.png": 34044,
+    "05b-movies.png": 34962,
+    "05c-memories.png": 24819,
+    "06-directory.png": 20283,
+    "07-play-start.png": 11076,
+    "08-play-reading.png": 128670,
+    "09-menu.png": 28162,
+    "10-title-return.png": 188493
+  },
+  "heapSamples": [
+    {
+      "stage": "title_boot",
+      "totalBytes": 130222076,
+      "usedBytes": 7279880,
+      "freeBytes": 122942196,
+      "maxUsedBytes": 7389360,
+      "largestFreeBytes": 122835720
+    },
+    {
+      "stage": "after_15_lines",
+      "totalBytes": 130222076,
+      "usedBytes": 11334160,
+      "freeBytes": 118887916,
+      "maxUsedBytes": 11848872,
+      "largestFreeBytes": 117426968
+    },
+    {
+      "stage": "back_to_title",
+      "totalBytes": 130222076,
+      "usedBytes": 11445296,
+      "freeBytes": 118776780,
+      "maxUsedBytes": 11848872,
+      "largestFreeBytes": 117426968
+    }
+  ],
+  "audioSamples": [
+    {
+      "stage": "title_boot",
+      "playing": true,
+      "track": "title",
+      "source": "/common/title-bgm.opus",
+      "loop": true,
+      "revision": 1,
+      "position": 1.414,
+      "duration": 174.96,
+      "updatedAt": 1795705393368,
+      "backend": "browser",
+      "hostAudioDisabled": true
+    },
+    {
+      "stage": "play_start",
+      "playing": false,
+      "track": "title",
+      "source": "/common/title-bgm.opus",
+      "loop": true,
+      "revision": 1,
+      "position": 0,
+      "duration": 174.96,
+      "updatedAt": 1795705408836,
+      "backend": "browser",
+      "hostAudioDisabled": true
+    },
+    {
+      "stage": "back_to_title",
+      "playing": true,
+      "track": "title",
+      "source": "/common/title-bgm.opus",
+      "loop": true,
+      "revision": 2,
+      "position": 1.454,
+      "duration": 174.96,
+      "updatedAt": 1795705419689,
+      "backend": "browser",
+      "hostAudioDisabled": true
+    }
+  ],
+  "logChecks": {
+    "panic": false,
+    "jsError": false,
+    "appError": false,
+    "audioError": false,
+    "audioPlayingEvents": 2
+  },
+  "physicalDeviceTested": false
+}

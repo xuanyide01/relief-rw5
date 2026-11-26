@@ -1,0 +1,2209 @@
+<template>
+  <div class="page" onswipe="swipe">
+    <!-- Title screen: top original ReLieF CG+Logo, bottom bright white+lime chamfered button panel -->
+    <div if="{{mode === 'title'}}" class="title-art">
+      <image class="title-background" src="/common/ui/title-bg.jpg"></image>
+    </div>
+    <image if="{{mode === 'title'}}" class="title-lower-bg" src="/common/ui/title-lower-bg.jpg"></image>
+    <div if="{{mode === 'title'}}" class="title-panel">
+      <div class="title-btn-wrap" onclick="startNew">
+        <image class="title-btn-img" src="/common/ui/bt-start.png"></image>
+      </div>
+      <div class="title-btn-wrap" onclick="continueGame">
+        <image class="title-btn-img" src="/common/ui/bt-load.png"></image>
+      </div>
+      <div class="title-btn-wrap" onclick="openConfig">
+        <image class="title-btn-img" src="/common/ui/bt-system.png"></image>
+      </div>
+      <div class="title-btn-wrap" onclick="openExtra">
+        <image class="title-btn-img" src="/common/ui/bt-extra.png"></image>
+      </div>
+      <div class="title-btn-wrap title-btn-last" onclick="exitApplication">
+        <image class="title-btn-img" src="/common/ui/bt-exit.png"></image>
+      </div>
+    </div>
+
+    <!-- Visual novel stage flush at top (432x243) -->
+    <div if="{{mode === 'play'}}" class="art" onclick="advance">
+      <image class="background" src="{{backgroundSrc}}" onerror="backgroundError" oncomplete="backgroundLoaded"></image>
+      <div for="{{portraits}}" tid="id" class="portrait-group">
+        <image class="body" src="{{$item.src}}" style="width:{{$item.width}}px;height:{{$item.height}}px;left:{{$item.left}}px;top:{{$item.top}}px;opacity:{{$item.opacity}};"></image>
+        <div if="{{$item.patch}}" class="face-viewport" style="width:{{$item.patchWidth}}px;height:{{$item.patchHeight}}px;left:{{$item.patchLeft}}px;top:{{$item.patchTop}}px;">
+          <image class="face-sheet" src="{{$item.patch}}" style="width:{{$item.patchAtlasWidth}}px;height:{{$item.patchAtlasHeight}}px;left:{{$item.patchImageLeft}}px;top:{{$item.patchImageTop}}px;opacity:{{$item.opacity}};"></image>
+        </div>
+      </div>
+    </div>
+
+    <!-- ReLieF ruled-notebook white & lime dialogue box (432x271) -->
+    <div if="{{mode === 'play'}}" class="dialogue-panel">
+      <image class="dialogue-bg-img" src="/common/ui/dialogue-bg.png"></image>
+      <div class="dialogue-content">
+        <div class="speaker-row">
+          <text class="speaker" style="font-family: {{speakerFont}};">{{speaker}}</text>
+          <text class="chapter" style="font-family: {{chapterFont}};">{{chapterLabel}}</text>
+        </div>
+        <div class="dialogue-body">
+          <scroll id="dialogue-scroll" class="dialogue-scroll" scroll-y="true" ontouchstart="dialogueTouchStart" ontouchmove="dialogueTouchMove" ontouchend="dialogueTouchEnd" onscroll="dialogueScrolled" onclick="dialogueTap">
+            <div class="dialogue-lines" style="height:{{dialogueHeight}}px;">
+              <div for="{{dialogueLines}}" tid="id" class="dialogue-row" style="height:{{lineHeight}}px;">
+                <text class="dialogue-line" style="height:{{lineHeight - 1}}px;line-height:{{lineHeight - 1}}px;font-size:{{fontSize}}px;font-family:{{$item.font}};">{{$item.text}}</text>
+                <div class="dialogue-rule"></div>
+              </div>
+            </div>
+          </scroll>
+          <div class="toolbar">
+            <text class="tool" onclick="goBack">上一句</text>
+            <text class="tool tool-center" onclick="showMenu">菜单</text>
+            <text class="tool" onclick="advance">下一句 ›</text>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Choices using ReLieF lime-bordered chamfered choice bars -->
+    <div if="{{mode === 'choice'}}" class="full-panel">
+      <image class="panel-bg-img" src="/common/ui/panel-bg.jpg"></image>
+      <div class="panel-inner">
+        <text class="panel-title">选择下一步</text>
+        <div class="panel-divider"></div>
+        <scroll class="choice-list" scroll-y="true">
+          <div for="{{options}}" tid="text" class="choice-bar-wrap" onclick="pick($idx)">
+            <image class="choice-bar-bg" src="/common/ui/choice-bar.png"></image>
+            <text class="choice-bar-text" style="font-family: {{$item.font}};">{{$item.text}}</text>
+          </div>
+        </scroll>
+        <text class="small-action" onclick="showMenu">打开菜单</text>
+      </div>
+    </div>
+
+    <!-- In-game Reading Menu (screenState=GAME: silent, no title BGM) -->
+    <div if="{{mode === 'menu'}}" class="full-panel">
+      <image class="panel-bg-img" src="/common/ui/panel-bg.jpg"></image>
+      <div class="panel-inner">
+        <text class="panel-title">阅读菜单</text>
+        <div class="panel-divider"></div>
+        <div class="menu-grid">
+          <text class="menu-action reading-action" onclick="saveGame">保存进度</text>
+          <text class="menu-action reading-action" onclick="loadGame">读取进度</text>
+          <text class="menu-action reading-action" style="color: {{hasNextChapter ? '#4a5a28' : '#a6aea0'}};" onclick="goNextChapter">下一章 ›</text>
+          <text class="menu-action reading-action" onclick="toggleAuto">{{autoLabel}}</text>
+          <text class="menu-action reading-action" onclick="cycleAutoSpeed">{{autoSpeedLabel}}</text>
+          <text class="menu-action reading-action" onclick="toggleSpeed">{{speedLabel}}</text>
+          <text class="menu-action reading-action" onclick="toggleFont">{{fontLabel}}</text>
+          <text class="menu-action reading-action primary-bg" onclick="resume">返回游戏</text>
+          <text class="menu-action reading-action muted" onclick="toTitle">返回标题</text>
+        </div>
+      </div>
+    </div>
+
+    <!-- 30 Save/Load slots -->
+    <div if="{{mode === 'slots'}}" class="full-panel">
+      <image class="panel-bg-img" src="/common/ui/panel-bg.jpg"></image>
+      <div class="panel-inner">
+        <text class="panel-title">{{slotTitle}}</text>
+        <div class="panel-divider"></div>
+        <text class="panel-subtitle">{{slotPageLabel}}</text>
+        <div class="slot-list">
+          <div for="{{slotRows}}" tid="number" class="slot-card" style="background-color: {{$item.occupied ? '#f3f9e6' : '#f7f9f5'}};border-color: {{$item.occupied ? '#b6da3d' : '#d2d9cc'}};" onclick="selectSlot($item.index)">
+            <text class="slot-title">{{$item.title}}</text>
+            <text class="slot-meta" style="font-family: {{$item.metaFont}};">{{$item.meta}}</text>
+            <text class="slot-preview" style="font-family: {{$item.previewFont}};">{{$item.preview}}</text>
+          </div>
+        </div>
+        <div class="pager">
+          <text class="pager-action" onclick="previousSlotPage">‹ 上一页</text>
+          <text class="pager-action" onclick="closeSlots">返回</text>
+          <text class="pager-action" onclick="nextSlotPage">下一页 ›</text>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slot overwrite confirm -->
+    <div if="{{mode === 'overwrite'}}" class="full-panel">
+      <image class="panel-bg-img" src="/common/ui/panel-bg.jpg"></image>
+      <div class="panel-inner">
+        <text class="panel-title">{{overwriteTitle}}</text>
+        <div class="panel-divider"></div>
+        <text class="confirm-text" style="font-family: {{overwriteFont}};">{{overwriteDetail}}</text>
+        <text class="menu-action primary-bg" onclick="confirmOverwrite">确认覆盖</text>
+        <text class="menu-action muted" onclick="cancelOverwrite">取消</text>
+      </div>
+    </div>
+
+    <!-- Dual-Mode CG Gallery (R18 base_cg / AllAge allage_base_cg + 6 tabs) -->
+    <div if="{{mode === 'gallery'}}" class="full-panel">
+      <image class="panel-bg-img" src="/common/ui/panel-bg.jpg"></image>
+      <div class="panel-inner">
+        <div class="gallery-head">
+          <text class="gallery-title">CG 鉴赏</text>
+          <text class="cg-mode-pill" onclick="toggleCgMode">{{cgModeLabel}}</text>
+        </div>
+        <div class="gallery-divider"></div>
+        <div class="tab-row">
+          <text class="tab-chip" style="background-color: {{galleryTab === 'hinako' ? '#b6da3d' : '#f2f5ee'}};color: {{galleryTab === 'hinako' ? '#ffffff' : '#5b6653'}};" onclick="selectGalleryTab('hinako')">日向子</text>
+          <text class="tab-chip" style="background-color: {{galleryTab === 'ruka' ? '#b6da3d' : '#f2f5ee'}};color: {{galleryTab === 'ruka' ? '#ffffff' : '#5b6653'}};" onclick="selectGalleryTab('ruka')">流花</text>
+          <text class="tab-chip" style="background-color: {{galleryTab === 'momo' ? '#b6da3d' : '#f2f5ee'}};color: {{galleryTab === 'momo' ? '#ffffff' : '#5b6653'}};" onclick="selectGalleryTab('momo')">萌萌</text>
+          <text class="tab-chip" style="background-color: {{galleryTab === 'ai' ? '#b6da3d' : '#f2f5ee'}};color: {{galleryTab === 'ai' ? '#ffffff' : '#5b6653'}};" onclick="selectGalleryTab('ai')">艾</text>
+          <text class="tab-chip" style="background-color: {{galleryTab === 'cg' ? '#b6da3d' : '#f2f5ee'}};color: {{galleryTab === 'cg' ? '#ffffff' : '#5b6653'}};" onclick="selectGalleryTab('cg')">共通/其他</text>
+          <text class="tab-chip" style="background-color: {{galleryTab === 'bg' ? '#b6da3d' : '#f2f5ee'}};color: {{galleryTab === 'bg' ? '#ffffff' : '#5b6653'}};" onclick="selectGalleryTab('bg')">背景</text>
+        </div>
+        <text class="panel-subtitle">{{galleryPageLabel}}</text>
+        <div class="gallery-row">
+          <div for="{{galleryTop}}" tid="key" class="gallery-card" onclick="viewCg($item.index)">
+            <image class="gallery-thumb" src="{{$item.src}}"></image>
+            <text class="gallery-caption" style="font-family: {{$item.font}};">{{$item.label}}</text>
+          </div>
+        </div>
+        <div class="gallery-row">
+          <div for="{{galleryBottom}}" tid="key" class="gallery-card" onclick="viewCg($item.index)">
+            <image class="gallery-thumb" src="{{$item.src}}"></image>
+            <text class="gallery-caption" style="font-family: {{$item.font}};">{{$item.label}}</text>
+          </div>
+        </div>
+        <div class="pager">
+          <text class="pager-action" onclick="previousGalleryPage">‹ 上一页</text>
+          <text class="pager-action" onclick="openExtra">返回</text>
+          <text class="pager-action" onclick="nextGalleryPage">下一页 ›</text>
+        </div>
+      </div>
+    </div>
+
+    <!-- CG full viewer -->
+    <div if="{{mode === 'cg'}}" class="cg-panel">
+      <image class="cg-image" src="{{cgSrc}}" onclick="cycleCg"></image>
+      <text class="cg-caption" style="font-family: {{cgFont}};">{{cgLabel}}</text>
+      <div class="cg-controls">
+        <text class="pager-action" onclick="previousCg">‹ 上一组</text>
+        <text class="pager-action" onclick="backToGallery">返回列表</text>
+        <text class="pager-action" onclick="nextCg">下一组 ›</text>
+      </div>
+    </div>
+
+    <!-- Memories (H scenes & Omake) -->
+    <div if="{{mode === 'memories'}}" class="full-panel">
+      <image class="panel-bg-img" src="/common/ui/panel-bg.jpg"></image>
+      <div class="panel-inner">
+        <text class="panel-title">H 回想 · MemorieS</text>
+        <div class="panel-divider"></div>
+        <text class="panel-subtitle">{{memoriesPageLabel}}</text>
+        <div class="directory-list">
+          <text for="{{memoryRows}}" tid="id" class="directory-card" style="font-family:{{$item.font}};color:{{$item.locked ? '#9aa392' : '#4d661a'}};border-color:{{$item.locked ? '#dce2d6' : '#b6da3d'}};" onclick="pickMemory($idx)">{{$item.title}}</text>
+        </div>
+        <div class="pager">
+          <text class="pager-action" onclick="previousMemoriesPage">‹ 上一页</text>
+          <text class="pager-action" onclick="openExtra">返回</text>
+          <text class="pager-action" onclick="nextMemoriesPage">下一页 ›</text>
+        </div>
+      </div>
+    </div>
+
+    <!-- Movie & OP hub -->
+    <div if="{{mode === 'movies'}}" class="full-panel">
+      <image class="panel-bg-img" src="/common/ui/panel-bg.jpg"></image>
+      <div class="panel-inner">
+        <text class="panel-title">影片鉴赏 · MoviE</text>
+        <div class="panel-divider"></div>
+        <text class="panel-subtitle">Re:LieF 开场动画与结局直达</text>
+        <div class="movie-list">
+          <text class="menu-action primary-bg" style="height:40px;line-height:40px;margin-bottom:8px;" onclick="playExtraOpening">播放 ReLieF OP 动画</text>
+          <text for="{{movieUnlockRows}}" tid="id" class="movie-card" style="font-family:{{$item.font}};color:{{$item.unlocked ? '#4d661a' : '#8a9483'}};border-color:{{$item.unlocked ? '#b6da3d' : '#dce2d6'}};" onclick="pickMovie($idx)">{{$item.label}}</text>
+        </div>
+        <text class="menu-action muted" style="height:40px;line-height:40px;margin-top:4px;margin-bottom:0px;" onclick="openExtra">返回鉴赏</text>
+      </div>
+    </div>
+
+    <!-- Extra hub -->
+    <div if="{{mode === 'extra'}}" class="full-panel">
+      <image class="panel-bg-img" src="/common/ui/panel-bg.jpg"></image>
+      <div class="panel-inner">
+        <text class="panel-title">鉴赏模式 · ExtrA</text>
+        <div class="panel-divider"></div>
+        <text class="panel-subtitle">GallerY · MemorieS · MoviE · ChapteR</text>
+        <text class="menu-action primary-bg" onclick="openGallery">CG 鉴赏 (GallerY)</text>
+        <text class="menu-action" onclick="openMemories">H 回想 (MemorieS)</text>
+        <text class="menu-action" onclick="openMovies">影片与 OP (MoviE)</text>
+        <text class="menu-action" onclick="openDirectory">章节目录 (ChapteR)</text>
+        <text class="menu-action muted" onclick="toTitle">返回标题</text>
+      </div>
+    </div>
+
+    <!-- System config -->
+    <div if="{{mode === 'config'}}" class="full-panel">
+      <image class="panel-bg-img" src="/common/ui/panel-bg.jpg"></image>
+      <div class="panel-inner">
+        <text class="panel-title">系统设置 · SysteM</text>
+        <div class="panel-divider"></div>
+        <text class="menu-action" onclick="toggleSound">{{soundLabel}}</text>
+        <text class="menu-action" onclick="toggleAdultMode">{{adultModeLabel}}</text>
+        <text class="menu-action" onclick="toggleFont">{{fontLabel}}</text>
+        <text class="menu-action" onclick="toggleSpeed">{{speedLabel}}</text>
+        <text class="menu-action" onclick="cycleAutoSpeed">{{autoSpeedLabel}}</text>
+        <text class="menu-action muted" onclick="closeConfig">返回</text>
+      </div>
+    </div>
+
+    <!-- Route / Chapter Directory -->
+    <div if="{{mode === 'directory'}}" class="full-panel">
+      <image class="panel-bg-img" src="/common/ui/panel-bg.jpg"></image>
+      <div class="panel-inner">
+        <text class="panel-title">{{directoryTitle}}</text>
+        <div class="panel-divider"></div>
+        <text class="panel-subtitle">{{directoryPageLabel}}</text>
+        <div class="directory-list">
+          <text for="{{directoryRows}}" tid="id" class="directory-card" style="font-family:{{$item.font}};color:{{$item.locked ? '#9aa392' : ($item.adult ? '#b83b5e' : '#3e4736')}};" onclick="pickDirectory($idx)">{{$item.title}}</text>
+        </div>
+        <div class="pager">
+          <text class="pager-action" onclick="previousDirectoryPage">‹ 上一页</text>
+          <text class="pager-action" onclick="backDirectory">返回</text>
+          <text class="pager-action" onclick="nextDirectoryPage">下一页 ›</text>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ending & Error panels -->
+    <div if="{{mode === 'end'}}" class="full-panel">
+      <image class="panel-bg-img" src="/common/ui/panel-bg.jpg"></image>
+      <div class="panel-inner">
+        <text class="panel-title">{{endingLabel}}</text>
+        <div class="panel-divider"></div>
+        <text class="confirm-text">可返回标题体验其他路线或前往 ExtrA 鉴赏</text>
+        <text class="menu-action primary-bg" onclick="toTitle">返回标题</text>
+      </div>
+    </div>
+    <div if="{{mode === 'error'}}" class="full-panel">
+      <image class="panel-bg-img" src="/common/ui/panel-bg.jpg"></image>
+      <div class="panel-inner">
+        <text class="panel-title">暂时无法继续</text>
+        <div class="panel-divider"></div>
+        <text class="confirm-text">{{errorText}}</text>
+        <text class="menu-action primary-bg" onclick="toTitle">返回标题</text>
+      </div>
+    </div>
+
+    <!-- OP Movie Player -->
+    <div if="{{mode === 'op'}}" class="opening-screen" onclick="finishOpening">
+      <div class="opening-viewport">
+        <image class="opening-sheet" src="{{openingSrc}}" style="left:{{openingLeft}}px;top:{{openingTop}}px;"></image>
+      </div>
+      <text class="opening-hint">点击跳过 OP</text>
+    </div>
+
+    <text if="{{loading}}" class="loading">加载中…</text>
+  </div>
+</template>
+
+<script>
+import file from '@system.file';
+import storage from '@system.storage';
+import prompt from '@system.prompt';
+import audio from '@system.audio';
+import { makeTitleMusic, resolveScreenState } from '../../common/title-music.js';
+import { makeOpeningClock } from '../../common/opening.js';
+import { graph } from '../../common/graph.js';
+import { create, checkpoint, restore, locate, advance, choose, skipChapter, previous } from '../../common/engine.js';
+import { decodeChunk } from '../../common/chunk-codec.js';
+import { autoSpeeds, autoWait } from '../../common/auto-reader.js';
+
+const PREFIX = 'relief_rw5_';
+const FONT = 'relieffont';
+const HEROINE = {
+  hinako: '日向子',
+  ruka: '流花',
+  momo: '萌萌',
+  ai: '艾',
+};
+const CLEAR_KEYS = ['hinako', 'ruka', 'momo', 'ai'];
+
+function displayPreview(value, limit) {
+  return String(value || '').replace(/\\n/g, ' ').replace(/[\r\n]+/g, ' ').slice(0, limit);
+}
+
+export default {
+  private: {
+    soundEnabled: true,
+    adultMode: true,
+    cgMode: 'r18',
+    soundLabel: '游戏音效：开启',
+    adultModeLabel: '成人剧情：开启（完整版）',
+    cgModeLabel: 'R18',
+    cgModeConfigLabel: 'CG 模式：R18 (base_cg)',
+    titleStatusLabel: 'Re:LieF ～献给亲爱的你～ · 完整版',
+    portraits: [],
+    dialogueLines: [],
+    directoryRows: [],
+    directoryTitle: '路线选择',
+    directoryPageLabel: '',
+    memoryRows: [],
+    memoriesPageLabel: '',
+    movieUnlockRows: [],
+    openingSrc: '',
+    openingLeft: 0,
+    openingTop: 0,
+    mode: 'title',
+    backgroundSrc: '/common/ui/title-bg.jpg',
+    speaker: '',
+    displayText: '',
+    lineHeight: 38,
+    dialogueHeight: 152,
+    chapterLabel: '',
+    speakerFont: FONT,
+    dialogueFont: FONT,
+    chapterFont: FONT,
+    overwriteFont: FONT,
+    cgFont: FONT,
+    options: [],
+    loading: true,
+    errorText: '',
+    hasNextChapter: true,
+    fontSize: 24,
+    textSpeed: 0,
+    autoEnabled: false,
+    autoSpeed: 1,
+    autoLabel: '自动播放：关闭',
+    autoSpeedLabel: '自动速度：标准',
+    speedLabel: '显示速度：即时',
+    fontLabel: '字号：标准',
+    slotTitle: '',
+    slotPage: 0,
+    slotPageLabel: '',
+    slotRows: [],
+    storageBusy: false,
+    overwriteTitle: '',
+    overwriteDetail: '',
+    endingLabel: '阅读完毕',
+    galleryTab: 'hinako',
+    galleryTabs: [],
+    galleryPage: 0,
+    galleryPageLabel: '',
+    galleryTop: [],
+    galleryBottom: [],
+    cgIndex: 0,
+    cgVariant: 0,
+    cgSrc: '',
+    cgLabel: '',
+  },
+
+  onInit() {
+    this._settingsReady = false;
+    this._music = makeTitleMusic(audio);
+    this._openingActive = false;
+    this._directoryRoute = '';
+    this._directoryPage = 0;
+    this._memoriesPage = 0;
+    this._galleryTab = 'hinako';
+    this._subOrigin = 'title';
+    this._openingReturnMode = 'title';
+    this._opening = makeOpeningClock(
+      setTimeout,
+      clearTimeout,
+      Date.now,
+      (src, left, top) => {
+        if (this.openingSrc !== src) this.openingSrc = src;
+        if (this.openingLeft !== left) this.openingLeft = left;
+        if (this.openingTop !== top) this.openingTop = top;
+      },
+      () => this.finishOpening(),
+    );
+    this.session = create(graph, {}, true);
+    this.sequence = 0;
+    this.slotSequence = 0;
+    this.timer = null;
+    this._autoTimer = null;
+    this._autoGeneration = 0;
+    this._alive = true;
+    this._touchReading = false;
+    this._dialogueDragged = false;
+    this._dialogueTouch = null;
+    this.fullText = '';
+    this.cachedFile = '';
+    this.frames = [];
+    this._lastSprites = null;
+    this._didScroll = false;
+    this._progress = {};
+    this._progressReady = false;
+    this._progressBusy = false;
+    this._progressDirty = false;
+    this._slotData = [];
+    this._galleryRaw = null;
+    this._gallery = [];
+    this._hidden = false;
+
+    storage.get({
+      key: PREFIX + 'settings_v1',
+      default: '',
+      success: (data) => {
+        try {
+          const s = JSON.parse(data);
+          this.soundEnabled = s.soundEnabled !== false;
+          this.adultMode = s.adultMode !== false;
+          this.cgMode = this.adultMode ? 'r18' : 'allage';
+          this.fontSize = s.fontSize === 28 ? 28 : 24;
+          this.textSpeed = s.textSpeed === 30 ? 30 : 0;
+          this.autoSpeed = s.autoSpeed === 0 || s.autoSpeed === 2 ? s.autoSpeed : 1;
+          this.refreshSettings();
+        } catch (e) {}
+        this._settingsReady = true;
+        this.syncMusic();
+      },
+      fail: () => {
+        this._settingsReady = true;
+        this.syncMusic();
+      },
+      complete: () => {},
+    });
+
+    storage.get({
+      key: PREFIX + 'progress_v1',
+      default: '{}',
+      success: (data) => {
+        try {
+          const p = JSON.parse(data || '{}');
+          this._progress = p && typeof p === 'object' ? p : {};
+          this._progressReady = true;
+          this.loading = false;
+          this.refreshTitleStatus();
+          this.syncMusic();
+        } catch (e) {
+          this.fail('通关记录读取失败');
+        }
+      },
+      fail: () => {
+        this.fail('通关记录读取失败，请返回标题重试');
+      },
+      complete: () => {},
+    });
+    console.log('RELIEF_RW5 title ready');
+  },
+
+  onShow() {
+    this._hidden = false;
+    if (this.mode === 'op') {
+      this._opening.resume();
+      this.syncMusic();
+      if (this.soundEnabled) this._music.playOpening(this._opening.position());
+    } else {
+      this.syncMusic();
+    }
+    this.armAuto();
+  },
+
+  onHide() {
+    this._hidden = true;
+    this._opening.pause();
+    this._music.stop();
+    this._touchReading = false;
+    this.clearTyping();
+    if (this.mode === 'play') {
+      this.displayText = this.fullText;
+      this.updateLines();
+    }
+    this.syncMusic();
+  },
+
+  onDestroy() {
+    this.teardownRuntime();
+    console.log('RELIEF_RW5 destroyed');
+  },
+
+  teardownRuntime() {
+    this._alive = false;
+    if (this._opening) this._opening.stop();
+    if (this._music) this._music.destroy();
+    this.stopAuto();
+    this.clearTyping();
+    this.sequence++;
+    this.slotSequence++;
+    this.openingSrc = '';
+    this.clearPlayStage();
+    this.clearGalleryCache();
+    this.clearSlotCache();
+  },
+
+  clearPlayStage() {
+    this.cachedFile = '';
+    this.frames = [];
+    this.portraits = [];
+    this._lastSprites = null;
+    this.dialogueLines = [];
+    this._dialogueLayout = null;
+    this._layoutText = '';
+    this._didScroll = false;
+  },
+
+  clearGalleryCache() {
+    this._galleryRaw = null;
+    this._gallery = [];
+    this.galleryTabs = [];
+    this.galleryTop = [];
+    this.galleryBottom = [];
+    this.cgSrc = '';
+  },
+
+  clearSlotCache() {
+    this._slotData = [];
+    this.slotRows = [];
+    this._pendingSave = null;
+  },
+
+  backgroundLoaded() {},
+  backgroundError() {
+    console.error('RELIEF_RW5 image failed', this.backgroundSrc);
+  },
+
+  clearTyping() {
+    this.clearAuto();
+    this._typingGeneration = (this._typingGeneration || 0) + 1;
+    if (this.timer !== null) {
+      clearTimeout(this.timer);
+      this.timer = null;
+    }
+  },
+
+  clearAuto() {
+    if (this._autoTimer != null) clearTimeout(this._autoTimer);
+    this._autoTimer = null;
+    this._autoGeneration = (this._autoGeneration || 0) + 1;
+  },
+
+  canAuto() {
+    return (
+      this.autoEnabled &&
+      this._alive &&
+      !this._hidden &&
+      !this._touchReading &&
+      !this.loading &&
+      !this.storageBusy &&
+      this.mode === 'play' &&
+      this.timer === null &&
+      this.displayText === this.fullText
+    );
+  },
+
+  armAuto() {
+    this.clearAuto();
+    if (!this.canAuto()) return;
+    const generation = this._autoGeneration;
+    const node = this.session.node;
+    const index = this.session.index;
+    this._autoTimer = setTimeout(() => {
+      if (generation !== this._autoGeneration) return;
+      this._autoTimer = null;
+      if (!this.canAuto() || this.session.node !== node || this.session.index !== index) return;
+      this.advance();
+    }, autoWait(this.autoSpeed, this.fullText.length));
+  },
+
+  stopAuto() {
+    this.autoEnabled = false;
+    this.clearAuto();
+    this.refreshSettings();
+  },
+
+  toggleAuto() {
+    if (this.mode !== 'menu') return;
+    this.autoEnabled = !this.autoEnabled;
+    this.clearAuto();
+    this.refreshSettings();
+  },
+
+  cycleAutoSpeed() {
+    this.autoSpeed = (this.autoSpeed + 1) % 3;
+    this.refreshSettings();
+    this.persistSettings();
+  },
+
+  refreshTitleStatus() {
+    const p = this._progress || {};
+    const cleared = CLEAR_KEYS.filter((k) => !!p[k]).map((k) => HEROINE[k]);
+    this.titleStatusLabel = cleared.length
+      ? '已通关：' + cleared.join(' · ')
+      : 'Re:LieF ～献给亲爱的你～ · 完整版';
+  },
+
+  syncProgress() {
+    if (this.session.progression === 'chapter') return;
+    const p = this.session.progress;
+    const cur = this._progress;
+    let changed = false;
+    for (let i = 0; i < CLEAR_KEYS.length; i++) {
+      const k = CLEAR_KEYS[i];
+      if (!!p[k] !== !!cur[k]) {
+        changed = true;
+        break;
+      }
+    }
+    if (!changed) return;
+    this._progress = Object.assign({}, p);
+    this._progressDirty = true;
+    this.refreshTitleStatus();
+    this.writeProgress();
+  },
+
+  writeProgress() {
+    if (this._progressBusy || !this._progressDirty) return;
+    this._progressBusy = true;
+    this._progressDirty = false;
+    storage.set({
+      key: PREFIX + 'progress_v1',
+      value: JSON.stringify(this._progress),
+      success: () => {
+        this._progressBusy = false;
+        this.writeProgress();
+      },
+      fail: () => {
+        this._progressBusy = false;
+        this._progressDirty = true;
+        this.toast('通关记录保存失败');
+      },
+      complete: () => {},
+    });
+  },
+
+  startNew() {
+    if (this.loading || !this._progressReady) return;
+    this._subOrigin = 'game';
+    this._music.setScreenState('GAME', false);
+    this.clearGalleryCache();
+    this.clearSlotCache();
+    this.session = create(graph, this._progress, this.adultMode);
+    this.session.progression = 'story';
+    this.cachedFile = '';
+    this.frames = [];
+    this._lastSprites = null;
+    this.renderFrame();
+  },
+
+  renderFrame() {
+    this.clearTyping();
+    let location;
+    try {
+      location = locate(graph, this.session);
+      this.syncProgress();
+    } catch (e) {
+      this.fail(e.message);
+      return;
+    }
+    if (location.type === 'op') {
+      this.loading = false;
+      this.playOpening(false);
+      return;
+    }
+    if (location.type === 'choice') {
+      this.loading = false;
+      this.options = location.items.map((x) => Object.assign({}, x, { font: FONT }));
+      this.mode = 'choice';
+      this.syncMusic();
+      return;
+    }
+    if (location.type === 'end') {
+      this.stopAuto();
+      this.loading = false;
+      this.mode = 'end';
+      this.syncMusic();
+      this.endingLabel = (this.chapterLabel || '故事') + ' · 阅读完毕';
+      this.clearPlayStage();
+      return;
+    }
+    if (this.chapterLabel !== location.title) this.chapterLabel = location.title;
+    if (!this.hasNextChapter) this.hasNextChapter = true;
+    if (this.cachedFile === location.file) {
+      this.showFrame(this.frames[location.index]);
+      return;
+    }
+    this.loading = true;
+    const token = ++this.sequence;
+    file.readText({
+      uri: '/common/story/' + location.file,
+      success: (data) => {
+        if (token !== this.sequence) return;
+        try {
+          const frames = decodeChunk(JSON.parse(data.text));
+          if (!frames[location.index]) throw Error('剧情数据格式错误');
+          this.frames = frames;
+          this.cachedFile = location.file;
+          this.showFrame(frames[location.index]);
+        } catch (e) {
+          this.fail(e.message);
+        }
+      },
+      fail: (data, code) => {
+        if (token === this.sequence) this.fail('剧情读取失败：' + code);
+      },
+      complete: () => {},
+    });
+  },
+
+  showFrame(frame) {
+    if (!frame) {
+      this.fail('剧情下标无效');
+      return;
+    }
+    const wasPlay = this.mode === 'play';
+    if (this.loading) this.loading = false;
+    if (!wasPlay) {
+      this.mode = 'play';
+      this.syncMusic();
+    }
+    const nextBg = frame.art.background;
+    if (this.backgroundSrc !== nextBg) this.backgroundSrc = nextBg;
+    const nextSprites = frame.art.sprites || [];
+    if (nextSprites !== this._lastSprites) {
+      if (nextSprites.length === 0) {
+        if (this.portraits.length !== 0) this.portraits = [];
+      } else {
+        this.portraits = nextSprites;
+      }
+      this._lastSprites = nextSprites;
+    }
+    const nextSpeaker = frame.speaker || '';
+    if (this.speaker !== nextSpeaker) this.speaker = nextSpeaker;
+    const nextText = frame.text || '';
+    this.fullText = nextText;
+    this.session.preview = nextText.slice(0, 80);
+    const shouldResetScroll = this._didScroll || (this._dialogueLayout && this._dialogueLayout.length > 4);
+    this._touchReading = false;
+    this._dialogueDragged = false;
+    this._dialogueTouch = null;
+    this._didScroll = false;
+    if (shouldResetScroll) {
+      try {
+        this.$element('dialogue-scroll').scrollTo({ index: 0 });
+      } catch (e) {}
+    }
+    const speed = this.autoEnabled ? 30 : this.textSpeed;
+    if (speed === 0 || this._hidden) {
+      this.displayText = nextText;
+      this.updateLines();
+      this.armAuto();
+      return;
+    }
+    this.displayText = '';
+    this.updateLines();
+    const generation = this._typingGeneration;
+    const tick = () => {
+      if (!this._alive || this._hidden || this.mode !== 'play' || generation !== this._typingGeneration) return;
+      const step = this.fullText.codePointAt(this.displayText.length) > 65535 ? 2 : 1;
+      this.displayText = this.fullText.slice(0, this.displayText.length + step);
+      this.updateLines();
+      if (this.displayText.length < this.fullText.length) {
+        this.timer = setTimeout(tick, speed);
+      } else {
+        this.timer = null;
+        this.armAuto();
+      }
+    };
+    tick();
+  },
+
+  advance() {
+    if (this.loading || this.mode !== 'play') return;
+    this.clearAuto();
+    if (this.timer !== null) {
+      this.clearTyping();
+      this.displayText = this.fullText;
+      this.updateLines();
+      this.armAuto();
+      return;
+    }
+    try {
+      advance(graph, this.session);
+      this.renderFrame();
+    } catch (e) {
+      this.fail(e.message);
+    }
+  },
+
+  dialogueTouchStart(event) {
+    this._touchReading = true;
+    this.clearAuto();
+    const touch = event.touches && event.touches[0];
+    this._dialogueDragged = false;
+    this._dialogueTouch = touch ? { x: touch.clientX, y: touch.clientY } : null;
+  },
+
+  dialogueTouchMove(event) {
+    const touch = event.touches && event.touches[0];
+    const start = this._dialogueTouch;
+    if (touch && start && (Math.abs(touch.clientX - start.x) > 10 || Math.abs(touch.clientY - start.y) > 10)) {
+      this._dialogueDragged = true;
+    }
+  },
+
+  dialogueTouchEnd() {
+    this._touchReading = false;
+    this.armAuto();
+  },
+
+  dialogueTap() {
+    if (!this._dialogueDragged) this.advance();
+  },
+
+  dialogueScrolled() {
+    this._didScroll = true;
+    if (this.mode === 'play' && this.autoEnabled && !this._touchReading) this.armAuto();
+  },
+
+  pick(index) {
+    if (this.loading || this.mode !== 'choice') return;
+    try {
+      choose(graph, this.session, index);
+      this.renderFrame();
+    } catch (e) {
+      this.fail(e.message);
+    }
+  },
+
+  goBack() {
+    if (this.loading || this.mode !== 'play') return;
+    this.stopAuto();
+    try {
+      previous(graph, this.session);
+      this.renderFrame();
+    } catch (e) {
+      this.fail(e.message);
+    }
+  },
+
+  showMenu() {
+    if (this.loading || !this.session) return;
+    this.clearTyping();
+    this.displayText = this.fullText;
+    this.updateLines();
+    this.resumeMode = this.mode;
+    this._subOrigin = 'game';
+    this.mode = 'menu';
+    this.syncMusic();
+  },
+
+  resume() {
+    this.mode = this.resumeMode || 'play';
+    this.syncMusic();
+    this.armAuto();
+  },
+
+  goNextChapter() {
+    if (this.loading || this.mode !== 'menu') return;
+    try {
+      skipChapter(graph, this.session);
+      this.renderFrame();
+    } catch (e) {
+      this.fail(e.message);
+    }
+  },
+
+  swipe(event) {
+    if (this.mode === 'play' && event.direction === 'left') this.advance();
+  },
+
+  continueGame() {
+    this._subOrigin = 'title';
+    this.openSlots('load');
+  },
+  saveGame() {
+    this._subOrigin = 'game';
+    this.openSlots('save');
+  },
+  loadGame() {
+    this._subOrigin = 'game';
+    this.openSlots('load');
+  },
+
+  openSlots(role) {
+    if (this.loading || this.storageBusy) return;
+    this.clearTyping();
+    if (this.mode === 'play' && this.displayText !== this.fullText) {
+      this.displayText = this.fullText;
+      this.updateLines();
+    }
+    this._slotRole = role;
+    this._slotsReturnMode = this.mode === 'menu' ? this.resumeMode || 'play' : this.mode;
+    this._subOrigin = this._slotsReturnMode === 'title' ? 'title' : 'game';
+    this.mode = 'slots';
+    this.syncMusic();
+    this.slotPage = 0;
+    this.slotTitle = role === 'save' ? '选择保存栏位 · DatA SavE' : '选择读取栏位 · DatA LoaD';
+    this._slotData = [];
+    this.loading = true;
+    const token = ++this.slotSequence;
+    const read = (index) => {
+      if (token !== this.slotSequence) return;
+      if (index >= 30) {
+        this.loading = false;
+        this.refreshSlots();
+        return;
+      }
+      storage.get({
+        key: PREFIX + 'slot_v1_' + (index + 1),
+        default: '',
+        success: (data) => {
+          if (token !== this.slotSequence) return;
+          try {
+            this._slotData[index] = data ? JSON.parse(data) : null;
+          } catch (e) {
+            this._slotData[index] = { invalid: true };
+          }
+          read(index + 1);
+        },
+        fail: () => {
+          if (token !== this.slotSequence) return;
+          this._slotData[index] = null;
+          read(index + 1);
+        },
+        complete: () => {},
+      });
+    };
+    read(0);
+  },
+
+  refreshSlots() {
+    this.slotPageLabel = '30 个栏位 · 第 ' + (this.slotPage + 1) + ' / 8 页';
+    this.slotRows = [];
+    for (let index = this.slotPage * 4; index < Math.min(30, this.slotPage * 4 + 4); index++) {
+      const saved = this._slotData[index];
+      const node = saved && saved.state && graph.nodes[saved.state.node];
+      this.slotRows.push({
+        index,
+        number: index + 1,
+        title: '存档 ' + ('0' + (index + 1)).slice(-2),
+        occupied: !!saved,
+        metaFont: FONT,
+        previewFont: FONT,
+        meta: !saved ? '空栏位' : node ? node.title : '存档无法读取',
+        preview: saved && saved.state ? displayPreview(saved.state.preview || '章节开头', 18) : '',
+      });
+    }
+  },
+
+  previousSlotPage() {
+    if (!this.loading && this.slotPage > 0) {
+      this.slotPage--;
+      this.refreshSlots();
+    }
+  },
+  nextSlotPage() {
+    if (!this.loading && this.slotPage < 7) {
+      this.slotPage++;
+      this.refreshSlots();
+    }
+  },
+  closeSlots() {
+    if (this.storageBusy) return;
+    this.slotSequence++;
+    this.loading = false;
+    this.clearSlotCache();
+    this.mode = this._slotsReturnMode;
+    this.syncMusic();
+    this.armAuto();
+  },
+
+  selectSlot(index) {
+    if (this.loading || this.storageBusy) return;
+    const saved = this._slotData[index];
+    if (this._slotRole === 'load') {
+      if (!saved) {
+        this.toast('此栏位尚未保存');
+        return;
+      }
+      try {
+        this.session = restore(graph, saved.state);
+        this.session.adultMode = this.adultMode;
+        if (this.session.progression !== 'chapter') {
+          this.session.progress = Object.assign({}, this.session.progress, this._progress);
+        }
+        this._subOrigin = 'game';
+        this.clearSlotCache();
+        this.clearGalleryCache();
+        this.cachedFile = '';
+        this.frames = [];
+        this._lastSprites = null;
+        this.slotSequence++;
+        this.renderFrame();
+      } catch (e) {
+        this.toast('此存档无法读取');
+      }
+      return;
+    }
+    this._pendingSlot = index;
+    this._pendingSave = { version: 1, state: checkpoint(this.session), savedAt: Date.now() };
+    if (saved) {
+      this.overwriteTitle = '覆盖存档 ' + ('0' + (index + 1)).slice(-2) + '？';
+      this.overwriteDetail = displayPreview((saved.state && saved.state.preview) || '已有进度', 45);
+      this.mode = 'overwrite';
+      this.syncMusic();
+      return;
+    }
+    this.commitSlot();
+  },
+
+  confirmOverwrite() {
+    this.commitSlot();
+  },
+  cancelOverwrite() {
+    if (!this.storageBusy) {
+      this.mode = 'slots';
+      this.syncMusic();
+    }
+  },
+
+  commitSlot() {
+    if (this.storageBusy) return;
+    this.storageBusy = true;
+    this.loading = true;
+    const index = this._pendingSlot;
+    storage.set({
+      key: PREFIX + 'slot_v1_' + (index + 1),
+      value: JSON.stringify(this._pendingSave),
+      success: () => {
+        this.storageBusy = false;
+        this.loading = false;
+        this.clearSlotCache();
+        this.mode = this._slotsReturnMode;
+        this.syncMusic();
+        this.toast('已保存到存档 ' + ('0' + (index + 1)).slice(-2));
+        this.armAuto();
+      },
+      fail: () => {
+        this.storageBusy = false;
+        this.loading = false;
+        this.toast('保存失败，请重试');
+      },
+      complete: () => {},
+    });
+  },
+
+  openGallery() {
+    if (this.loading) return;
+    this._subOrigin = 'title';
+    this.mode = 'gallery';
+    this.syncMusic();
+    if (this._galleryRaw) {
+      this.applyGalleryMode();
+      return;
+    }
+    this.loading = true;
+    const token = ++this.sequence;
+    file.readText({
+      uri: '/common/gallery.txt',
+      success: (data) => {
+        if (token !== this.sequence) return;
+        try {
+          this._galleryRaw = JSON.parse(data.text);
+          this.loading = false;
+          this.applyGalleryMode();
+        } catch (e) {
+          this.fail('CG目录读取失败');
+        }
+      },
+      fail: () => {
+        if (token === this.sequence) this.fail('CG目录读取失败');
+      },
+      complete: () => {},
+    });
+  },
+
+  applyGalleryMode() {
+    if (!this._galleryRaw) return;
+    const m = this.cgMode === 'allage' ? this._galleryRaw.allage : this._galleryRaw.r18;
+    const tabs = (m && m.tabs) || [];
+    this.galleryTabs = tabs.map((t) => ({ id: t.id, title: t.title, active: t.id === this._galleryTab }));
+    const activeTab = tabs.find((t) => t.id === this._galleryTab) || tabs[0];
+    this._galleryTab = activeTab ? activeTab.id : 'hinako';
+    this.galleryTab = this._galleryTab;
+    this._gallery = activeTab ? activeTab.groups : [];
+    const totalPages = Math.max(1, Math.ceil(this._gallery.length / 4));
+    this.galleryPage = Math.max(0, Math.min(totalPages - 1, this.galleryPage));
+    this.refreshGallery();
+  },
+
+  selectGalleryTab(tabId) {
+    this.galleryTab = tabId;
+    this._galleryTab = tabId;
+    this.galleryPage = 0;
+    this.applyGalleryMode();
+  },
+
+  toggleCgMode() {
+    this.toggleAdultMode();
+  },
+
+  refreshGallery() {
+    const rows = this._gallery.slice(this.galleryPage * 4, this.galleryPage * 4 + 4).map((x, i) => ({
+      key: this._galleryTab + ':' + this.galleryPage + ':' + i + ':' + x.variants[0],
+      image: x.variants[0],
+      src: x.variants[0],
+      index: this.galleryPage * 4 + i,
+      label: x.id.toUpperCase() + ' · ' + x.variants.length + '张',
+      font: FONT,
+    }));
+    this.galleryTop = rows.slice(0, 2);
+    this.galleryBottom = rows.slice(2);
+    const totalPages = Math.max(1, Math.ceil(this._gallery.length / 4));
+    this.galleryPageLabel =
+      (this.cgMode === 'r18' ? 'R18 (base_cg)' : '全年龄 (allage)') +
+      ' · ' +
+      this._gallery.length +
+      ' 组 · 第 ' +
+      (this.galleryPage + 1) +
+      ' / ' +
+      totalPages +
+      ' 页';
+  },
+
+  previousGalleryPage() {
+    if (this.galleryPage > 0) {
+      this.galleryPage--;
+      this.refreshGallery();
+    }
+  },
+  nextGalleryPage() {
+    if (this.galleryPage < Math.ceil(this._gallery.length / 4) - 1) {
+      this.galleryPage++;
+      this.refreshGallery();
+    }
+  },
+  viewCg(index) {
+    if (this.loading) return;
+    this.cgIndex = index;
+    this.cgVariant = 0;
+    this.mode = 'cg';
+    this.syncMusic();
+    this.renderCg();
+  },
+  renderCg() {
+    const group = this._gallery[this.cgIndex];
+    this.cgSrc = group.variants[this.cgVariant];
+    this.cgLabel =
+      group.id.toUpperCase() + ' · ' + (this.cgVariant + 1) + ' / ' + group.variants.length + ' · 点击切换';
+  },
+  cycleCg() {
+    const group = this._gallery[this.cgIndex];
+    this.cgVariant = (this.cgVariant + 1) % group.variants.length;
+    this.renderCg();
+  },
+  previousCg() {
+    if (this.cgIndex > 0) this.viewCg(this.cgIndex - 1);
+  },
+  nextCg() {
+    if (this.cgIndex < this._gallery.length - 1) this.viewCg(this.cgIndex + 1);
+  },
+  backToGallery() {
+    this.galleryPage = Math.floor(this.cgIndex / 4);
+    this.mode = 'gallery';
+    this.syncMusic();
+    this.refreshGallery();
+  },
+
+  openMemories() {
+    this._subOrigin = 'title';
+    this._memoriesPage = 0;
+    this.mode = 'memories';
+    this.syncMusic();
+    this.refreshMemories();
+  },
+
+  refreshMemories() {
+    const all = (graph.memories || []).map((x) => ({
+      id: x.id,
+      node: x.node,
+      requires: x.requires,
+      locked: false,
+      title: x.title,
+      font: FONT,
+    }));
+    const pages = Math.max(1, Math.ceil(all.length / 4));
+    this._memoriesPage = Math.max(0, Math.min(pages - 1, this._memoriesPage));
+    this.memoryRows = all.slice(this._memoriesPage * 4, this._memoriesPage * 4 + 4);
+    this.memoriesPageLabel = '第 ' + (this._memoriesPage + 1) + ' / ' + pages + ' 页';
+  },
+
+  previousMemoriesPage() {
+    if (this._memoriesPage > 0) {
+      this._memoriesPage--;
+      this.refreshMemories();
+    }
+  },
+  nextMemoriesPage() {
+    this._memoriesPage++;
+    this.refreshMemories();
+  },
+
+  pickMemory(index) {
+    const item = this.memoryRows[index];
+    if (!item) return;
+    this._subOrigin = 'game';
+    this._music.setScreenState('GAME', false);
+    this.clearGalleryCache();
+    this.clearSlotCache();
+    this.session = create(graph, this._progress, true);
+    this.session.node = item.node;
+    this.session.progression = 'chapter';
+    this.cachedFile = '';
+    this.frames = [];
+    this._lastSprites = null;
+    this.renderFrame();
+  },
+
+  openMovies() {
+    this._subOrigin = 'title';
+    this.mode = 'movies';
+    this.movieUnlockRows = [
+      { id: 'prologue', node: '1_0', unlocked: true, font: FONT, label: '序章开篇 · 直接观看' },
+      { id: 'ed_hinako', node: 'hinako_17', unlocked: true, font: FONT, label: '日向子结局 · 直接观看' },
+      { id: 'ed_ruka', node: 'ruka_10', unlocked: true, font: FONT, label: '流花结局 · 直接观看' },
+      { id: 'ed_momo', node: 'momo_15', unlocked: true, font: FONT, label: '萌萌结局 · 直接观看' },
+      { id: 'ged', node: '7_0', unlocked: true, font: FONT, label: '真结局尾声 · 直接观看' },
+    ];
+    this.syncMusic();
+  },
+
+  pickMovie(index) {
+    const item = this.movieUnlockRows[index];
+    if (!item || !item.node) return;
+    this._subOrigin = 'game';
+    this._music.setScreenState('GAME', false);
+    this.clearGalleryCache();
+    this.clearSlotCache();
+    this.session = create(graph, this._progress, this.adultMode);
+    this.session.node = item.node;
+    this.session.progression = 'chapter';
+    this.cachedFile = '';
+    this.frames = [];
+    this._lastSprites = null;
+    this.renderFrame();
+  },
+
+  refreshSettings() {
+    this.soundLabel = '游戏音效：' + (this.soundEnabled ? '开启' : '关闭');
+    this.adultModeLabel = 'R18 完整模式：' + (this.adultMode ? '开启' : '关闭（全年龄）');
+    this.cgModeLabel = this.adultMode ? 'R18' : '全年龄';
+    this.cgModeConfigLabel = this.adultModeLabel;
+    this.speedLabel = '显示速度：' + (this.textSpeed === 0 ? '即时' : '逐字');
+    this.fontLabel = '字号：' + (this.fontSize === 28 ? '大号' : '标准');
+    this.autoLabel = '自动播放：' + (this.autoEnabled ? '开启' : '关闭');
+    this.autoSpeedLabel = '自动速度：' + autoSpeeds[this.autoSpeed];
+  },
+
+  persistSettings() {
+    storage.set({
+      key: PREFIX + 'settings_v1',
+      value: JSON.stringify({
+        soundEnabled: this.soundEnabled,
+        adultMode: this.adultMode,
+        cgMode: this.cgMode,
+        fontSize: this.fontSize,
+        textSpeed: this.textSpeed,
+        autoSpeed: this.autoSpeed,
+      }),
+      success: () => {},
+      fail: () => {},
+      complete: () => {},
+    });
+  },
+
+  toggleAdultMode() {
+    this.adultMode = !this.adultMode;
+    this.cgMode = this.adultMode ? 'r18' : 'allage';
+    this.galleryPage = 0;
+    if (this.session) this.session.adultMode = this.adultMode;
+    this.refreshSettings();
+    this.persistSettings();
+    if (this._galleryRaw) this.applyGalleryMode();
+  },
+
+  toggleSpeed() {
+    this.textSpeed = this.textSpeed === 0 ? 30 : 0;
+    this.refreshSettings();
+    this.persistSettings();
+  },
+
+  toggleFont() {
+    this.fontSize = this.fontSize === 24 ? 28 : 24;
+    this.sizeDialogue();
+    this.updateLines();
+    this.refreshSettings();
+    this.persistSettings();
+  },
+
+  sizeDialogue() {
+    const columns = this.fontSize === 28 ? 13 : 15;
+    const lh = this.fontSize === 28 ? 40 : 38;
+    const lines = String(this.fullText || '')
+      .split('\n')
+      .reduce((count, line) => count + Math.max(1, Math.ceil(line.length / columns)), 0);
+    this.lineHeight = lh;
+    this.dialogueHeight = Math.max(4, lines) * lh;
+  },
+
+  exitApplication() {
+    if (this.storageBusy) return;
+    this.teardownRuntime();
+    if (this.$app && typeof this.$app.exit === 'function') this.$app.exit();
+  },
+
+  toTitle() {
+    if (this.storageBusy) return;
+    this.stopAuto();
+    this.syncProgress();
+    this.writeProgress();
+    this._opening.stop();
+    this._openingActive = false;
+    this.openingSrc = '';
+    this.clearTyping();
+    this.sequence++;
+    this.slotSequence++;
+    this.loading = false;
+    this.clearPlayStage();
+    this.clearGalleryCache();
+    this.clearSlotCache();
+    this._subOrigin = 'title';
+    this.mode = 'title';
+    this.backgroundSrc = '/common/ui/title-bg.jpg';
+    this.refreshTitleStatus();
+    this.syncMusic();
+  },
+
+  syncMusic() {
+    if (!this._music) return;
+    const ready = this._alive && !this._hidden && this._settingsReady && this._progressReady;
+    const screenState = resolveScreenState(this.mode, this._subOrigin);
+    if (!ready) {
+      this._music.setScreenState('GAME', false);
+      return;
+    }
+    this._music.setScreenState(screenState, this.soundEnabled);
+  },
+
+  toggleSound() {
+    this.soundEnabled = !this.soundEnabled;
+    if (this.soundEnabled) this._music.retry();
+    this.refreshSettings();
+    this.persistSettings();
+    this.syncMusic();
+  },
+
+  openConfig() {
+    this._configReturnMode = this.mode === 'menu' ? 'menu' : 'title';
+    this._subOrigin = this._configReturnMode === 'title' ? 'title' : 'game';
+    this.mode = 'config';
+    this.syncMusic();
+    this.refreshSettings();
+  },
+
+  closeConfig() {
+    if (this._configReturnMode === 'menu') {
+      this._subOrigin = 'game';
+      this.mode = 'menu';
+      this.syncMusic();
+      return;
+    }
+    this.toTitle();
+  },
+
+  openExtra() {
+    this._subOrigin = 'title';
+    this.mode = 'extra';
+    this.syncMusic();
+  },
+
+  openDirectory() {
+    this._subOrigin = 'title';
+    this._directoryRoute = '';
+    this._directoryPage = 0;
+    this.mode = 'directory';
+    this.syncMusic();
+    this.refreshDirectory();
+  },
+
+  refreshDirectory() {
+    const routes = [
+      ['common', '共通剧情'],
+      ['hinako', '日向子线'],
+      ['ruka', '流花线'],
+      ['momo', '萌萌线'],
+      ['ai', '艾 / 真结局线'],
+    ];
+    let all;
+    if (!this._directoryRoute) {
+      all = routes.map((x) => ({ title: x[1], route: x[0], adult: false }));
+    } else {
+      all = graph.chapters
+        .filter((x) => x.route === this._directoryRoute)
+        .map((x) => ({
+          title: (x.adult ? '★ ' : '') + x.title,
+          node: x.node,
+          adult: !!x.adult,
+        }));
+    }
+    this.directoryTitle = this._directoryRoute ? '章节选择' : '路线选择';
+    const pages = Math.max(1, Math.ceil(all.length / 4));
+    this._directoryPage = Math.max(0, Math.min(pages - 1, this._directoryPage));
+    this.directoryRows = all.slice(this._directoryPage * 4, this._directoryPage * 4 + 4).map((x, i) =>
+      Object.assign({}, x, {
+        id: (this._directoryRoute || 'routes') + ':' + this._directoryPage + ':' + i,
+        font: FONT,
+      }),
+    );
+    this.directoryPageLabel = '第 ' + (this._directoryPage + 1) + ' / ' + pages + ' 页';
+  },
+
+  pickDirectory(index) {
+    const item = this.directoryRows[index];
+    if (!item) return;
+    if (item.route) {
+      this._directoryRoute = item.route;
+      this._directoryPage = 0;
+      this.refreshDirectory();
+      return;
+    }
+    this._subOrigin = 'game';
+    this._music.setScreenState('GAME', false);
+    this.clearGalleryCache();
+    this.clearSlotCache();
+    this.session = create(graph, this._progress, this.adultMode);
+    this.session.node = item.node;
+    this.session.progression = 'chapter';
+    this.cachedFile = '';
+    this.frames = [];
+    this._lastSprites = null;
+    this.renderFrame();
+  },
+
+  previousDirectoryPage() {
+    if (this._directoryPage > 0) {
+      this._directoryPage--;
+      this.refreshDirectory();
+    }
+  },
+  nextDirectoryPage() {
+    this._directoryPage++;
+    this.refreshDirectory();
+  },
+  backDirectory() {
+    if (this._directoryRoute) {
+      this._directoryRoute = '';
+      this._directoryPage = 0;
+      this.refreshDirectory();
+    } else {
+      this.openExtra();
+    }
+  },
+
+  playOpening(extra) {
+    if (this._openingActive) return;
+    this.clearTyping();
+    this._openingExtra = extra;
+    this._openingReturnMode = this.mode === 'movies' || this.mode === 'extra' ? this.mode : 'title';
+    this._openingActive = true;
+    this._music.stop();
+    this.mode = 'op';
+    this._opening.reset();
+    this._opening.resume();
+    if (this.soundEnabled) this._music.playOpening(0);
+  },
+
+  playExtraOpening() {
+    this.playOpening(true);
+  },
+
+  finishOpening() {
+    if (!this._openingActive) return;
+    this._openingActive = false;
+    this._opening.stop();
+    this._music.stop();
+    this.openingSrc = '';
+    if (this._openingExtra) {
+      this._music.retry();
+      this._subOrigin = 'title';
+      this.mode = this._openingReturnMode || 'movies';
+      this.syncMusic();
+      return;
+    }
+    try {
+      this._subOrigin = 'game';
+      advance(graph, this.session);
+      this.renderFrame();
+    } catch (e) {
+      this.fail(e.message);
+    }
+  },
+
+  updateLines() {
+    const shown = String(this.displayText || '');
+    const source = this.fullText && this.fullText.indexOf(shown) === 0 ? this.fullText : shown;
+    if (this._layoutText !== source || this._layoutFont !== this.fontSize) {
+      this._layoutEpoch = (this._layoutEpoch || 0) + 1;
+      let line = '';
+      let width = 0;
+      let start = 0;
+      const out = [];
+      const max = 376 / this.fontSize;
+      for (let i = 0; i < source.length; ) {
+        const cp = source.codePointAt(i);
+        const c = String.fromCodePoint(cp);
+        const step = c.length;
+        if (c === '\n') {
+          out.push({ start, end: i, text: line });
+          line = '';
+          width = 0;
+          i += step;
+          start = i;
+          continue;
+        }
+        const cw = cp < 128 ? 0.56 : 1;
+        if (line && width + cw > max) {
+          out.push({ start, end: i, text: line });
+          line = c;
+          width = cw;
+          start = i;
+        } else {
+          line += c;
+          width += cw;
+        }
+        i += step;
+      }
+      if (line || !out.length) out.push({ start, end: source.length, text: line });
+      this._dialogueLayout = out;
+      this._layoutText = source;
+      this._layoutFont = this.fontSize;
+    }
+    const layout = this._dialogueLayout;
+    const epoch = this._layoutEpoch || 0;
+    const lh = this.fontSize === 28 ? 40 : 38;
+    const totalRows = Math.max(4, layout.length);
+    this.lineHeight = lh;
+    this.dialogueHeight = totalRows * lh;
+    const rows = layout.map((r, i) => {
+      const text = shown.length >= r.end ? r.text : shown.length > r.start ? shown.slice(r.start) : '';
+      return {
+        id: 'e' + epoch + ':f' + this.fontSize + ':' + i + ':' + text.length,
+        font: FONT,
+        text,
+      };
+    });
+    while (rows.length < totalRows) {
+      rows.push({
+        id: 'e' + epoch + ':f' + this.fontSize + ':pad:' + rows.length,
+        font: FONT,
+        text: '',
+      });
+    }
+    this.dialogueLines = rows;
+  },
+
+  toast(msg) {
+    try {
+      prompt.showToast({ message: msg });
+    } catch (e) {}
+  },
+
+  fail(msg) {
+    this.stopAuto();
+    this.clearTyping();
+    this.loading = false;
+    this.errorText = msg || '未知错误';
+    this._subOrigin = 'game';
+    this.mode = 'error';
+    this.syncMusic();
+  },
+};
+</script>
+
+<style>
+@font-face {
+  font-family: relieffont;
+  src: url('/common/relief-text.ttf');
+}
+
+.page {
+  width: 432px;
+  height: 514px;
+  background-color: #f7faf3;
+  position: relative;
+}
+
+.title-art {
+  width: 432px;
+  height: 243px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+}
+
+.title-background {
+  width: 432px;
+  height: 243px;
+}
+
+.title-lower-bg {
+  width: 432px;
+  height: 271px;
+  position: absolute;
+  left: 0px;
+  top: 243px;
+}
+
+.title-panel {
+  width: 432px;
+  height: 271px;
+  position: absolute;
+  left: 0px;
+  top: 243px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.title-btn-wrap {
+  width: 280px;
+  height: 38px;
+  margin-bottom: 8px;
+}
+
+.title-btn-last {
+  margin-bottom: 0px;
+}
+
+.title-btn-img {
+  width: 280px;
+  height: 38px;
+}
+
+.art {
+  width: 432px;
+  height: 243px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  background-color: #000000;
+  overflow: hidden;
+}
+
+.background {
+  width: 432px;
+  height: 243px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+}
+
+.portrait-group {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 432px;
+  height: 243px;
+}
+
+.body {
+  position: absolute;
+}
+
+.face-viewport {
+  position: absolute;
+  overflow: hidden;
+}
+
+.face-sheet {
+  position: absolute;
+}
+
+.dialogue-panel {
+  width: 432px;
+  height: 271px;
+  position: absolute;
+  left: 0px;
+  top: 243px;
+}
+
+.dialogue-bg-img {
+  width: 432px;
+  height: 271px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+}
+
+.dialogue-content {
+  width: 432px;
+  height: 271px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  flex-direction: column;
+}
+
+.speaker-row {
+  width: 432px;
+  height: 38px;
+  padding: 0px 16px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.speaker {
+  font-size: 20px;
+  color: #5b7a16;
+  font-weight: bold;
+  font-family: relieffont;
+}
+
+.chapter {
+  font-size: 14px;
+  color: #77826f;
+  font-family: relieffont;
+}
+
+.dialogue-body {
+  width: 432px;
+  height: 233px;
+  position: relative;
+}
+
+.dialogue-scroll {
+  width: 384px;
+  height: 158px;
+  position: absolute;
+  left: 24px;
+  top: 12px;
+  padding: 0px;
+}
+
+.dialogue-lines {
+  width: 384px;
+  flex-direction: column;
+}
+
+.dialogue-row {
+  width: 384px;
+  flex-direction: column;
+}
+
+.dialogue-line {
+  width: 384px;
+  color: #363d31;
+}
+
+.dialogue-rule {
+  width: 384px;
+  height: 1px;
+  background-color: #dce2d6;
+}
+
+.toolbar {
+  width: 432px;
+  height: 46px;
+  position: absolute;
+  left: 0px;
+  top: 178px;
+  padding: 0px 36px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tool {
+  font-size: 17px;
+  color: #4f6324;
+  padding: 9px 18px;
+  background-color: #ffffff;
+  border-width: 1px;
+  border-color: #b6da3d;
+  border-radius: 8px;
+  font-family: relieffont;
+}
+
+.tool-center {
+  color: #55614d;
+  border-color: #cfd6c8;
+}
+
+.full-panel {
+  width: 432px;
+  height: 514px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+}
+
+.panel-bg-img {
+  width: 432px;
+  height: 514px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+}
+
+.panel-inner {
+  width: 432px;
+  height: 514px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  padding: 22px 30px 24px 30px;
+  flex-direction: column;
+  align-items: center;
+}
+
+.panel-title {
+  width: 344px;
+  text-align: center;
+  font-size: 22px;
+  color: #4e5946;
+  font-weight: bold;
+  margin-bottom: 6px;
+  font-family: relieffont;
+}
+
+.panel-divider {
+  width: 344px;
+  height: 1px;
+  background-color: #dce4d2;
+  margin-bottom: 8px;
+}
+
+.panel-subtitle {
+  font-size: 14px;
+  color: #7c8773;
+  margin-bottom: 8px;
+  font-family: relieffont;
+}
+
+.choice-list {
+  width: 356px;
+  height: 332px;
+  flex-direction: column;
+}
+
+.choice-bar-wrap {
+  width: 356px;
+  height: 54px;
+  margin-bottom: 14px;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+}
+
+.choice-bar-bg {
+  width: 356px;
+  height: 54px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+}
+
+.choice-bar-text {
+  font-size: 20px;
+  color: #4b5d1f;
+  text-align: center;
+  font-family: relieffont;
+}
+
+.small-action {
+  margin-top: 8px;
+  padding: 8px 24px;
+  font-size: 16px;
+  color: #5d6856;
+  background-color: #f3f7ed;
+  border-width: 1px;
+  border-color: #c9d4be;
+  border-radius: 6px;
+  font-family: relieffont;
+}
+
+.menu-grid {
+  width: 380px;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.menu-action {
+  width: 344px;
+  height: 44px;
+  line-height: 44px;
+  text-align: center;
+  font-size: 18px;
+  color: #45523b;
+  background-color: #ffffff;
+  border-width: 2px;
+  border-color: #b6da3d;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-family: relieffont;
+}
+
+.reading-action {
+  height: 36px;
+  line-height: 36px;
+  margin-bottom: 6px;
+  font-size: 16px;
+  font-family: relieffont;
+}
+
+.primary-bg {
+  background-color: #b6da3d;
+  border-color: #93b820;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.muted {
+  background-color: #f3f6ef;
+  border-color: #cdd4c6;
+  color: #636d5b;
+}
+
+.slot-list {
+  width: 356px;
+  height: 320px;
+  flex-direction: column;
+}
+
+.slot-card {
+  width: 356px;
+  height: 74px;
+  padding: 5px 12px;
+  border-width: 2px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  flex-direction: column;
+}
+
+.slot-title {
+  font-size: 16px;
+  color: #5b7a16;
+  font-weight: bold;
+  font-family: relieffont;
+}
+
+.slot-meta {
+  font-size: 15px;
+  color: #3f4739;
+  font-family: relieffont;
+}
+
+.slot-preview {
+  font-size: 14px;
+  color: #77816f;
+  font-family: relieffont;
+}
+
+.confirm-text {
+  width: 340px;
+  font-size: 17px;
+  color: #495241;
+  text-align: center;
+  margin: 26px 0px;
+  font-family: relieffont;
+}
+
+.gallery-head {
+  width: 336px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.gallery-divider {
+  width: 336px;
+  height: 1px;
+  background-color: #dce4d2;
+  margin-bottom: 8px;
+}
+
+.gallery-title {
+  font-size: 22px;
+  color: #4e5946;
+  font-weight: bold;
+  font-family: relieffont;
+}
+
+.cg-mode-pill {
+  padding: 7px 14px;
+  font-size: 15px;
+  color: #ffffff;
+  background-color: #b6da3d;
+  border-radius: 8px;
+  font-family: relieffont;
+}
+
+.tab-row {
+  width: 360px;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.tab-chip {
+  padding: 6px 9px;
+  font-size: 14px;
+  border-radius: 6px;
+  font-family: relieffont;
+}
+
+.gallery-row {
+  width: 364px;
+  height: 138px;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.gallery-card {
+  width: 176px;
+  height: 134px;
+  background-color: #f8fbf4;
+  border-width: 2px;
+  border-color: #cfe0b0;
+  border-radius: 6px;
+  padding: 4px;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gallery-thumb {
+  width: 164px;
+  height: 92px;
+}
+
+.gallery-caption {
+  font-size: 13px;
+  color: #4d5844;
+  margin-top: 5px;
+  text-align: center;
+  font-family: relieffont;
+}
+
+.cg-panel {
+  width: 432px;
+  height: 514px;
+  background-color: #ffffff;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.cg-image {
+  width: 432px;
+  height: 243px;
+}
+
+.cg-caption {
+  font-size: 16px;
+  color: #5b7a16;
+  margin: 22px 0px;
+  font-family: relieffont;
+}
+
+.cg-controls {
+  width: 344px;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.directory-list {
+  width: 344px;
+  height: 296px;
+  flex-direction: column;
+  align-items: center;
+}
+
+.directory-card {
+  width: 344px;
+  height: 60px;
+  line-height: 60px;
+  text-align: center;
+  font-size: 18px;
+  background-color: #ffffff;
+  border-width: 2px;
+  border-color: #b6da3d;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-family: relieffont;
+}
+
+.movie-list {
+  width: 344px;
+  flex-direction: column;
+  align-items: center;
+}
+
+.movie-card {
+  width: 344px;
+  height: 40px;
+  line-height: 40px;
+  text-align: center;
+  font-size: 15px;
+  background-color: #ffffff;
+  border-width: 2px;
+  border-color: #cfe0b0;
+  border-radius: 6px;
+  margin-bottom: 7px;
+  font-family: relieffont;
+}
+
+.pager {
+  width: 344px;
+  height: 46px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pager-action {
+  padding: 10px 16px;
+  font-size: 16px;
+  color: #4f6324;
+  background-color: #f2f7e8;
+  border-width: 1px;
+  border-color: #b6da3d;
+  border-radius: 8px;
+  font-family: relieffont;
+}
+
+.opening-screen {
+  width: 432px;
+  height: 514px;
+  background-color: #000000;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.opening-viewport {
+  width: 432px;
+  height: 243px;
+  position: relative;
+  overflow: hidden;
+}
+
+.opening-sheet {
+  width: 432px;
+  height: 243px;
+  position: absolute;
+}
+
+.opening-hint {
+  margin-top: 24px;
+  font-size: 15px;
+  color: #b6da3d;
+  font-family: relieffont;
+}
+
+.loading {
+  position: absolute;
+  left: 156px;
+  top: 235px;
+  width: 120px;
+  height: 44px;
+  line-height: 44px;
+  text-align: center;
+  font-size: 18px;
+  color: #ffffff;
+  background-color: #93b820;
+  border-radius: 8px;
+  font-family: relieffont;
+}
+</style>
